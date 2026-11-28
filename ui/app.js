@@ -464,7 +464,7 @@
           installed: { version: "1.1.0", managed: true, paths: ["/Library/Audio/Plug-Ins/VST3/Alpha D-NOX.vst3", "/Library/Audio/Plug-Ins/Components/Alpha D-NOX.component"] }, updateAvailable: true,
           license: { holder: "Fabio Bachata", email: "fabio@example.com", kind: "free", issued: 1764345600, key: "ALPHA-7F3A-19C2-B04E-D581", valid: true } },
         { id: "alpha-d-verx", name: "Alpha D-VERX", tagline: "Spectral de-reverb processor", category: "Restauro audio", description: "De-riverbero spettrale in tempo reale per dialoghi e voci cantate.", image: "img/alpha-d-verx.jpg", formats: ["VST3", "AU", "APP"], supported: true,
-          latest: null, error: "Nessuna release pubblica: il repository è privato o non ha ancora release.", installed: null, updateAvailable: false, license: null },
+          latest: { version: "1.1.0", publishedAt: "2026-11-18T22:56:59Z", pageUrl: "https://github.com/djfabiobachata/alpha-d-verx", assetUrl: "x", size: 10817461, notes: "" }, installed: null, updateAvailable: false, license: null },
         { id: "alpha-monster", name: "Alpha Monster", tagline: "Reference mixing & mastering", category: "Mix e mastering", description: "Mix e mastering a partire da un brano di riferimento.", image: "img/alpha-monster.jpg", formats: ["VST3", "AU", "APP"], supported: true,
           latest: { version: "1.1.0", publishedAt: "2026-11-19T19:12:46Z", pageUrl: "https://github.com/djfabiobachata/Alpha-Monster", assetUrl: "x", size: 71226181, notes: "" },
           installed: null, updateAvailable: false, license: null },
