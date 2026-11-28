@@ -167,6 +167,7 @@ pub fn extract_zip(zip_path: &Path, dest: &Path) -> Result<(), String> {
 }
 
 /// Rejects absolute paths and `..` so an archive can never write outside its folder.
+#[cfg_attr(target_os = "macos", allow(dead_code))]
 pub fn safe_relative_path(name: &str) -> Option<PathBuf> {
     let mut out = PathBuf::new();
     for part in name.split('/') {

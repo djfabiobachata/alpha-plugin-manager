@@ -65,6 +65,14 @@ jobs:
             npx --yes @tauri-apps/cli@2 build --target ${{ matrix.target }} --bundles nsis
           fi
 
+      - name: Zip the app (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          mkdir -p dist
+          APP=$(find "src-tauri/target/${{ matrix.target }}/release/bundle/macos" -maxdepth 1 -name "*.app" | head -1)
+          codesign --force --deep --sign - "$APP"
+          ditto -c -k --sequesterRsrc --keepParent "$APP" dist/Alpha-Plugin-Manager-macOS.zip
+
       - name: Build DMG (macOS)
         if: runner.os == 'macOS'
         continue-on-error: true
@@ -76,9 +84,6 @@ jobs:
           mkdir -p dist
           B="src-tauri/target/${{ matrix.target }}/release/bundle"
           if [ "$RUNNER_OS" = "macOS" ]; then
-            APP=$(find "$B/macos" -maxdepth 1 -name "*.app" | head -1)
-            codesign --force --deep --sign - "$APP"
-            ditto -c -k --sequesterRsrc --keepParent "$APP" dist/Alpha-Plugin-Manager-macOS.zip
             DMG=$(find "$B/dmg" -maxdepth 1 -name "*.dmg" 2>/dev/null | head -1 || true)
             if [ -n "$DMG" ]; then cp "$DMG" dist/Alpha-Plugin-Manager-macOS.dmg; fi
           else
