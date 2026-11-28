@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alpha Plugin Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="chassis">
+
+    <!-- ===================== TOP RACK ===================== -->
+    <header class="rack top">
+      <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+      <div class="brand">
+        <div class="logo">ALPHA</div>
+        <div class="sub">PLUGIN&nbsp;MANAGER</div>
+      </div>
+
+      <div class="lcd status-lcd">
+        <span class="lcd-label">STATUS</span>
+        <span id="statusText">INIZIALIZZAZIONE…</span>
+      </div>
+
+      <div class="top-keys">
+        <button class="key icon" id="btnRefresh" title="Controlla aggiornamenti">
+          <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>CHECK</span>
+        </button>
+        <button class="key icon" id="btnSettings" title="Impostazioni">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <span>SETUP</span>
+        </button>
+      </div>
+
+      <div class="grille" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </header>
+
+    <div id="managerUpdate" class="update-strip hidden">
+      <span class="led on blink"></span>
+      <span id="managerUpdateText">NUOVA VERSIONE DI ALPHA PLUGIN MANAGER DISPONIBILE</span>
+      <button class="key small" id="btnManagerUpdate">SCARICA</button>
+    </div>
+
+    <!-- ===================== BODY ===================== -->
+    <div class="body">
+
+      <aside class="side">
+        <section class="panel">
+          <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+          <h2 class="plate">SELETTORE</h2>
+          <div class="selector" id="filters">
+            <button class="key sel active" data-filter="all"><span class="led"></span>TUTTI<b class="count" data-count="all">0</b></button>
+            <button class="key sel" data-filter="installed"><span class="led"></span>INSTALLATI<b class="count" data-count="installed">0</b></button>
+            <button class="key sel" data-filter="updates"><span class="led"></span>AGGIORNAMENTI<b class="count" data-count="updates">0</b></button>
+            <button class="key sel" data-filter="licenses"><span class="led"></span>LICENZE<b class="count" data-count="licenses">0</b></button>
+          </div>
+        </section>
+
+        <section class="panel grow">
+          <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+          <h2 class="plate">SISTEMA</h2>
+          <dl class="sysinfo">
+            <dt>PIATTAFORMA</dt><dd id="sysPlatform">—</dd>
+            <dt>VERSIONE APP</dt><dd id="sysVersion">—</dd>
+            <dt>CATALOGO</dt><dd><span class="led" id="sysCatalogLed"></span><span id="sysCatalog">—</span></dd>
+            <dt>LICENZE</dt><dd id="sysLicenses">GRATUITE</dd>
+          </dl>
+          <button class="key wide" id="btnUpdateAll" disabled><span class="led"></span>AGGIORNA TUTTO</button>
+          <div class="maker">alpha audio</div>
+        </section>
+      </aside>
+
+      <main class="modules" id="modules" aria-live="polite">
+        <!-- plug-in modules rendered by app.js -->
+      </main>
+    </div>
+
+    <!-- ===================== BOTTOM RACK ===================== -->
+    <footer class="rack bottom">
+      <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+      <div class="meter-block">
+        <div class="meter-label"><span id="meterLabel">TRANSFER</span><span id="meterValue">IDLE</span></div>
+        <div class="meter" id="meter"></div>
+      </div>
+      <div class="console" id="console"></div>
+    </footer>
+  </div>
+
+  <!-- ===================== MODAL ===================== -->
+  <div class="overlay hidden" id="overlay">
+    <div class="panel modal" role="dialog" aria-modal="true">
+      <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+      <h2 class="plate"><span id="modalTitle">—</span><button class="close" id="modalClose" title="Chiudi">×</button></h2>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

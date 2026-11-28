@@ -1,0 +1,6 @@
+/src-tauri/target/
+/src-tauri/gen/
+node_modules/
+.DS_Store
+*.secret
+*SIGNING_KEY*

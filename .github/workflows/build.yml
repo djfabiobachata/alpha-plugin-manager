@@ -1,0 +1,130 @@
+name: Build Alpha Plugin Manager
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macOS (Universal)
+            os: macos-15
+            target: universal-apple-darwin
+            rust_targets: aarch64-apple-darwin,x86_64-apple-darwin
+          - name: Windows (x64)
+            os: windows-2022
+            target: x86_64-pc-windows-msvc
+            rust_targets: x86_64-pc-windows-msvc
+
+    env:
+      ALPHA_LICENSE_SIGNING_KEY: ${{ secrets.ALPHA_LICENSE_SIGNING_KEY }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust_targets }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Unit tests
+        working-directory: src-tauri
+        run: cargo test --release
+
+      - name: Check license signing key
+        shell: bash
+        run: |
+          if [ -z "$ALPHA_LICENSE_SIGNING_KEY" ]; then
+            echo "::warning::Secret ALPHA_LICENSE_SIGNING_KEY missing: this build cannot issue licenses."
+          fi
+
+      - name: Build app
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            npx --yes @tauri-apps/cli@2 build --target ${{ matrix.target }} --bundles app
+          else
+            npx --yes @tauri-apps/cli@2 build --target ${{ matrix.target }} --bundles nsis
+          fi
+
+      - name: Build DMG (macOS)
+        if: runner.os == 'macOS'
+        continue-on-error: true
+        run: npx --yes @tauri-apps/cli@2 build --target ${{ matrix.target }} --bundles dmg
+
+      - name: Package
+        shell: bash
+        run: |
+          mkdir -p dist
+          B="src-tauri/target/${{ matrix.target }}/release/bundle"
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            APP=$(find "$B/macos" -maxdepth 1 -name "*.app" | head -1)
+            codesign --force --deep --sign - "$APP"
+            ditto -c -k --sequesterRsrc --keepParent "$APP" dist/Alpha-Plugin-Manager-macOS.zip
+            DMG=$(find "$B/dmg" -maxdepth 1 -name "*.dmg" 2>/dev/null | head -1 || true)
+            if [ -n "$DMG" ]; then cp "$DMG" dist/Alpha-Plugin-Manager-macOS.dmg; fi
+          else
+            EXE=$(find "$B/nsis" -maxdepth 1 -name "*-setup.exe" | head -1)
+            cp "$EXE" dist/Alpha-Plugin-Manager-Windows-Setup.exe
+          fi
+          ls -la dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: alpha-plugin-manager-${{ runner.os }}
+          path: dist/*
+
+  release:
+    name: GitHub Release
+    # A new release is published when the version in src-tauri/tauri.conf.json changes on main.
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read version
+        id: ver
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VER=$(jq -r .version src-tauri/tauri.conf.json)
+          echo "tag=v$VER" >> "$GITHUB_OUTPUT"
+          if gh release view "v$VER" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "Release v$VER already exists: bump the version in tauri.conf.json + Cargo.toml to publish a new one."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/download-artifact@v4
+        if: steps.ver.outputs.exists == 'false'
+        with:
+          path: dist
+          pattern: alpha-plugin-manager-*
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        if: steps.ver.outputs.exists == 'false'
+        with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: Alpha Plugin Manager ${{ steps.ver.outputs.tag }}
+          body_path: docs/RELEASE_NOTES.md
+          make_latest: true
+          files: dist/*
