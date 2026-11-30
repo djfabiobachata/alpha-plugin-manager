@@ -212,7 +212,7 @@ mod tests {
     #[test]
     fn embedded_catalog_parses_and_patterns_match() {
         let c = embedded_catalog();
-        assert!(c.plugins.len() >= 4);
+        assert!(c.plugins.len() >= 5);
         let names = [
             ("alpha-d-nox", "macos", "Alpha-D-NOX-macOS.zip", "Alpha-D-NOX-CLI-macOS.zip"),
             ("alpha-d-nox", "windows", "Alpha-D-NOX-Windows.zip", "Alpha-D-NOX-CLI-Windows.zip"),
@@ -221,6 +221,8 @@ mod tests {
             ("alpha-d-verx", "macos", "Alpha-D-VERX-macOS.zip", "x"),
             ("alpha-cox", "macos", "Alpha-COX-1.0.1-macOS.zip", "Alpha-COX-1.0.1-macOS.pkg"),
             ("alpha-cox", "windows", "Alpha-COX-1.0.1-Windows.zip", "Alpha-COX-1.0.1-Windows-Setup.exe"),
+            ("alpha-eqxtreme", "macos", "Alpha-EQxtreme-1.0.0-macOS.zip", "Alpha-EQxtreme-1.0.0-macOS.pkg"),
+            ("alpha-eqxtreme", "windows", "Alpha-EQxtreme-1.0.0-Windows.zip", "Alpha-EQxtreme-1.0.0-Windows-Setup.exe"),
         ];
         for (id, plat, good, bad) in names {
             let p = c.plugins.iter().find(|p| p.id == id).unwrap();

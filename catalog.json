@@ -156,6 +156,45 @@
           "description": "Professioneller Dynamikkompressor mit 8 Modi (Clean, Classic, Opto, Vocal, Mastering, Bus, Punch, Pumping). Threshold, Ratio, Knee und Range; Attack, Release, adaptives Auto-Release, Hold und bis zu 20 ms Lookahead; interner/externer Sidechain mit HP/LP-Filtern und Glocken-EQ zum De-Essing; Stereo-Link und Mid/Side; Warm- oder Punch-Sättigung; Oversampling, Auto-Gain und Mix für Parallelkompression."
         }
       }
+    },
+    {
+      "id": "alpha-eqxtreme",
+      "name": "Alpha EQxtreme",
+      "tagline": "24-band dynamic equalizer",
+      "category": "Equalizer",
+      "description": "24-band dynamic equalizer for production, mixing, mastering and video post-production. 9 filter shapes with slopes up to 96 dB/oct; Zero Latency, Natural Phase and Linear Phase modes; every band can be dynamic or spectral, with per-band external sidechain and Stereo/Left/Right/Mid/Side placement. High-resolution analyzer with Spectrum Grab, instance overlay with collision zones, EQ Match, EQ Sketch, Auto Gain, analog-style saturation, A/B and 23 factory presets.",
+      "repo": "djfabiobachata/Alpha-EQxtreme",
+      "image": "https://raw.githubusercontent.com/djfabiobachata/Alpha-EQxtreme/main/docs/screenshot.png",
+      "accent": "#e0242f",
+      "formats": [
+        "VST3",
+        "AU",
+        "APP"
+      ],
+      "bundles": [
+        "Alpha EQxtreme"
+      ],
+      "assets": {
+        "macos": "^Alpha-EQxtreme-[0-9.]+-macOS\\.zip$",
+        "windows": "^Alpha-EQxtreme-[0-9.]+-Windows\\.zip$"
+      },
+      "i18n": {
+        "it": {
+          "category": "Equalizzatore",
+          "tagline": "Equalizzatore dinamico a 24 bande",
+          "description": "Equalizzatore dinamico a 24 bande per produzione, mix, mastering e post-produzione video. 9 forme di filtro con pendenze fino a 96 dB/oct; modalità Zero Latency, Natural Phase e Linear Phase; ogni banda può diventare dinamica o spettrale, con sidechain esterno per banda e posizionamento Stereo/Left/Right/Mid/Side. Analizzatore ad alta risoluzione con Spectrum Grab, sovrapposizione delle altre istanze con zone di collisione, EQ Match, EQ Sketch, Auto Gain, saturazione in stile analogico, A/B e 23 preset di fabbrica."
+        },
+        "es": {
+          "category": "Ecualizador",
+          "tagline": "Ecualizador dinámico de 24 bandas",
+          "description": "Ecualizador dinámico de 24 bandas para producción, mezcla, masterización y postproducción de vídeo. 9 formas de filtro con pendientes de hasta 96 dB/oct; modos Zero Latency, Natural Phase y Linear Phase; cada banda puede ser dinámica o espectral, con sidechain externo por banda y colocación Stereo/Left/Right/Mid/Side. Analizador de alta resolución con Spectrum Grab, superposición de otras instancias con zonas de colisión, EQ Match, EQ Sketch, Auto Gain, saturación de estilo analógico, A/B y 23 presets de fábrica."
+        },
+        "de": {
+          "category": "Equalizer",
+          "tagline": "Dynamischer 24-Band-Equalizer",
+          "description": "Dynamischer 24-Band-Equalizer für Produktion, Mixing, Mastering und Video-Postproduktion. 9 Filterformen mit Flankensteilheiten bis 96 dB/Okt.; Modi Zero Latency, Natural Phase und Linear Phase; jedes Band kann dynamisch oder spektral arbeiten, mit externem Sidechain pro Band und Stereo/Links/Rechts/Mid/Side-Platzierung. Hochauflösender Analyzer mit Spectrum Grab, Overlay anderer Instanzen mit Kollisionszonen, EQ Match, EQ Sketch, Auto-Gain, analoge Sättigung, A/B und 23 Werks-Presets."
+        }
+      }
     }
   ]
 }
