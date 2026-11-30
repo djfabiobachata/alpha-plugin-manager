@@ -19,7 +19,7 @@ jobs:
       matrix:
         include:
           - name: macOS (Universal)
-            os: macos-15
+            os: macos-15-intel
             target: universal-apple-darwin
             rust_targets: aarch64-apple-darwin,x86_64-apple-darwin
           - name: Windows (x64)
