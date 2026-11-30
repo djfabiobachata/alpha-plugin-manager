@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -19,17 +19,17 @@
 
       <div class="lcd status-lcd">
         <span class="lcd-label">STATUS</span>
-        <span id="statusText">INIZIALIZZAZIONE…</span>
+        <span id="statusText" data-i18n="status_init">STARTING…</span>
       </div>
 
       <div class="top-keys">
-        <button class="key icon" id="btnRefresh" title="Controlla aggiornamenti">
+        <button class="key icon" id="btnRefresh" data-i18n-title="check_title">
           <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span>CHECK</span>
+          <span data-i18n="check">CHECK</span>
         </button>
-        <button class="key icon" id="btnSettings" title="Impostazioni">
+        <button class="key icon" id="btnSettings" data-i18n-title="setup_title">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-          <span>SETUP</span>
+          <span data-i18n="setup">SETUP</span>
         </button>
       </div>
 
@@ -38,8 +38,8 @@
 
     <div id="managerUpdate" class="update-strip hidden">
       <span class="led on blink"></span>
-      <span id="managerUpdateText">NUOVA VERSIONE DI ALPHA PLUGIN MANAGER DISPONIBILE</span>
-      <button class="key small" id="btnManagerUpdate">SCARICA</button>
+      <span id="managerUpdateText"></span>
+      <button class="key small red" id="btnManagerUpdate" data-i18n="mgr_update_now">UPDATE NOW</button>
     </div>
 
     <!-- ===================== BODY ===================== -->
@@ -48,26 +48,29 @@
       <aside class="side">
         <section class="panel">
           <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
-          <h2 class="plate">SELETTORE</h2>
+          <h2 class="plate" data-i18n="selector">SELECTOR</h2>
           <div class="selector" id="filters">
-            <button class="key sel active" data-filter="all"><span class="led"></span>TUTTI<b class="count" data-count="all">0</b></button>
-            <button class="key sel" data-filter="installed"><span class="led"></span>INSTALLATI<b class="count" data-count="installed">0</b></button>
-            <button class="key sel" data-filter="updates"><span class="led"></span>AGGIORNAMENTI<b class="count" data-count="updates">0</b></button>
-            <button class="key sel" data-filter="licenses"><span class="led"></span>LICENZE<b class="count" data-count="licenses">0</b></button>
+            <button class="key sel active" data-filter="all"><span class="led"></span><span data-i18n="f_all">ALL</span><b class="count" data-count="all">0</b></button>
+            <button class="key sel" data-filter="installed"><span class="led"></span><span data-i18n="f_installed">INSTALLED</span><b class="count" data-count="installed">0</b></button>
+            <button class="key sel" data-filter="updates"><span class="led"></span><span data-i18n="f_updates">UPDATES</span><b class="count" data-count="updates">0</b></button>
+            <button class="key sel" data-filter="licenses"><span class="led"></span><span data-i18n="f_licenses">LICENSES</span><b class="count" data-count="licenses">0</b></button>
           </div>
         </section>
 
         <section class="panel grow">
           <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
-          <h2 class="plate">SISTEMA</h2>
+          <h2 class="plate" data-i18n="system">SYSTEM</h2>
           <dl class="sysinfo">
-            <dt>PIATTAFORMA</dt><dd id="sysPlatform">—</dd>
-            <dt>VERSIONE APP</dt><dd id="sysVersion">—</dd>
-            <dt>CATALOGO</dt><dd><span class="led" id="sysCatalogLed"></span><span id="sysCatalog">—</span></dd>
-            <dt>LICENZE</dt><dd id="sysLicenses">GRATUITE</dd>
+            <dt data-i18n="platform">PLATFORM</dt><dd id="sysPlatform">—</dd>
+            <dt data-i18n="app_version">APP VERSION</dt><dd id="sysVersion">—</dd>
+            <dt data-i18n="catalog">CATALOG</dt><dd><span class="led" id="sysCatalogLed"></span><span id="sysCatalog">—</span></dd>
+            <dt data-i18n="licenses">LICENSES</dt><dd id="sysLicenses" data-i18n="free">FREE</dd>
           </dl>
-          <button class="key wide" id="btnUpdateAll" disabled><span class="led"></span>AGGIORNA TUTTO</button>
-          <div class="maker">alpha audio</div>
+          <div class="lang-block">
+            <div class="lang-label" data-i18n="language">LANGUAGE</div>
+            <div class="lang-keys" id="langKeys"></div>
+          </div>
+          <button class="key wide" id="btnUpdateAll" disabled><span class="led"></span><span data-i18n="update_all">UPDATE ALL</span></button>
         </section>
       </aside>
 
@@ -91,11 +94,12 @@
   <div class="overlay hidden" id="overlay">
     <div class="panel modal" role="dialog" aria-modal="true">
       <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
-      <h2 class="plate"><span id="modalTitle">—</span><button class="close" id="modalClose" title="Chiudi">×</button></h2>
+      <h2 class="plate"><span id="modalTitle">—</span><button class="close" id="modalClose">×</button></h2>
       <div class="modal-body" id="modalBody"></div>
     </div>
   </div>
 
+  <script src="i18n.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

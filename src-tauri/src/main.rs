@@ -2,9 +2,11 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod github;
+mod i18n;
 mod install;
 mod license;
 mod paths;
+mod updater;
 
 use futures_util::StreamExt;
 use github::{CatalogPlugin, ReleaseInfo};
@@ -32,13 +34,18 @@ struct AppState {
 struct Settings {
     #[serde(default = "yes")]
     install_apps: bool,
+    #[serde(default = "english")]
+    language: String,
+}
+fn english() -> String {
+    "en".into()
 }
 fn yes() -> bool {
     true
 }
 impl Default for Settings {
     fn default() -> Self {
-        Settings { install_apps: true }
+        Settings { install_apps: true, language: english() }
     }
 }
 
@@ -162,7 +169,7 @@ async fn get_overview(state: State<'_, AppState>, force: bool) -> Result<Overvie
         let (latest, error) = match release_for(&state, &p.repo, pattern.as_deref(), force).await {
             Ok(r) => {
                 let err = if supported && r.asset_url.is_none() {
-                    Some("L'ultima release non contiene il pacchetto per questo sistema.".to_string())
+                    Some(i18n::t("no_asset"))
                 } else {
                     None
                 };
@@ -181,11 +188,7 @@ async fn get_overview(state: State<'_, AppState>, force: bool) -> Result<Overvie
         plugins.push(PluginView { meta: p, latest, error, installed, license, update_available, supported });
     }
 
-    let manager_pattern = match plat {
-        "macos" => Some(r"(?i)macos\.(dmg|zip)$"),
-        "windows" => Some(r"(?i)setup\.exe$"),
-        _ => None,
-    };
+    let manager_pattern = updater::asset_pattern();
     let app_version = env!("CARGO_PKG_VERSION").to_string();
     let manager_update = release_for(&state, github::MANAGER_REPO, manager_pattern, force)
         .await
@@ -214,9 +217,74 @@ impl Drop for BusyGuard<'_> {
 
 fn acquire(state: &AppState) -> Result<BusyGuard<'_>, String> {
     if state.busy.swap(true, Ordering::SeqCst) {
-        return Err("C'è già un'installazione in corso: attendi che finisca.".into());
+        return Err(i18n::t("busy"));
     }
     Ok(BusyGuard(&state.busy))
+}
+
+/// Streams `url` to `dest`, emitting "download" progress events for `id`.
+async fn download(
+    app: &tauri::AppHandle,
+    client: &reqwest::Client,
+    url: &str,
+    dest: &std::path::Path,
+    id: &str,
+    size_hint: u64,
+) -> Result<(), String> {
+    emit_progress(app, id, "download", 0, size_hint);
+    let resp = client
+        .get(url)
+        .send()
+        .await
+        .map_err(|e| i18n::tf("download_failed", &[&e]))?;
+    if !resp.status().is_success() {
+        return Err(i18n::tf("download_status", &[&resp.status().as_u16()]));
+    }
+    let total = resp.content_length().unwrap_or(size_hint);
+    let mut file = std::fs::File::create(dest).map_err(|e| e.to_string())?;
+    let mut stream = resp.bytes_stream();
+    let (mut done, mut last) = (0u64, 0u64);
+    while let Some(chunk) = stream.next().await {
+        let chunk = chunk.map_err(|e| i18n::tf("download_interrupted", &[&e]))?;
+        file.write_all(&chunk).map_err(|e| e.to_string())?;
+        done += chunk.len() as u64;
+        if done - last >= 512 * 1024 {
+            last = done;
+            emit_progress(app, id, "download", done, total);
+        }
+    }
+    file.flush().map_err(|e| e.to_string())?;
+    emit_progress(app, id, "download", done, total);
+    Ok(())
+}
+
+#[tauri::command]
+async fn update_manager(app: tauri::AppHandle, state: State<'_, AppState>) -> Result<(), String> {
+    let _guard = acquire(&state)?;
+    let pattern = updater::asset_pattern().ok_or_else(|| i18n::t("not_for_system"))?;
+    let rel = release_for(&state, github::MANAGER_REPO, Some(pattern), true).await?;
+    let current = env!("CARGO_PKG_VERSION");
+    if github::cmp_versions(&rel.version, current) != std::cmp::Ordering::Greater {
+        return Err(i18n::t("upd_none"));
+    }
+    let url = rel.asset_url.clone().ok_or_else(|| i18n::t("no_asset"))?;
+    let work = paths::work_dir().join("self-update");
+    let _ = std::fs::remove_dir_all(&work);
+    std::fs::create_dir_all(&work).map_err(|e| e.to_string())?;
+    let pkg = work.join(rel.asset_name.clone().unwrap_or_else(|| "update.bin".into()));
+
+    download(&app, &state.client, &url, &pkg, "manager", rel.size).await?;
+    emit_progress(&app, "manager", "install", 0, 0);
+
+    let version = rel.version.clone();
+    tauri::async_runtime::spawn_blocking(move || updater::apply(&pkg, &version, &work))
+        .await
+        .map_err(|e| i18n::tf("internal", &[&e]))??;
+
+    emit_progress(&app, "manager", "done", 0, 0);
+    updater::relaunch();
+    app.exit(0);
+    Ok(())
 }
 
 #[tauri::command]
@@ -228,14 +296,14 @@ async fn install_plugin(app: tauri::AppHandle, state: State<'_, AppState>, id: S
         .iter()
         .find(|p| p.id == id)
         .cloned()
-        .ok_or("Plug-in non trovato nel catalogo.")?;
+        .ok_or_else(|| i18n::t("not_in_catalog"))?;
     let pattern = plugin
         .assets
         .get(paths::platform())
         .cloned()
-        .ok_or("Questo plug-in non è disponibile per il tuo sistema.")?;
+        .ok_or_else(|| i18n::t("not_for_system"))?;
     let rel = release_for(&state, &plugin.repo, Some(&pattern), true).await?;
-    let url = rel.asset_url.clone().ok_or("Pacchetto non trovato nell'ultima release.")?;
+    let url = rel.asset_url.clone().ok_or_else(|| i18n::t("no_asset"))?;
 
     // 1. download
     let work = paths::work_dir().join(&plugin.id);
@@ -243,32 +311,7 @@ async fn install_plugin(app: tauri::AppHandle, state: State<'_, AppState>, id: S
     std::fs::create_dir_all(&work).map_err(|e| e.to_string())?;
     let zip_path = work.join(rel.asset_name.clone().unwrap_or_else(|| "package.zip".into()));
 
-    emit_progress(&app, &id, "download", 0, rel.size);
-    let resp = state
-        .client
-        .get(&url)
-        .send()
-        .await
-        .map_err(|e| format!("Download non riuscito: {e}"))?;
-    if !resp.status().is_success() {
-        return Err(format!("Download non riuscito (errore {}).", resp.status().as_u16()));
-    }
-    let total = resp.content_length().unwrap_or(rel.size);
-    let mut file = std::fs::File::create(&zip_path).map_err(|e| e.to_string())?;
-    let mut stream = resp.bytes_stream();
-    let (mut done, mut last) = (0u64, 0u64);
-    while let Some(chunk) = stream.next().await {
-        let chunk = chunk.map_err(|e| format!("Download interrotto: {e}"))?;
-        file.write_all(&chunk).map_err(|e| e.to_string())?;
-        done += chunk.len() as u64;
-        if done - last >= 512 * 1024 {
-            last = done;
-            emit_progress(&app, &id, "download", done, total);
-        }
-    }
-    file.flush().map_err(|e| e.to_string())?;
-    drop(file);
-    emit_progress(&app, &id, "download", done, total);
+    download(&app, &state.client, &url, &zip_path, &id, rel.size).await?;
 
     // 2. unpack + copy (blocking work off the async runtime)
     let settings: Settings = read_json("settings.json");
@@ -284,7 +327,7 @@ async fn install_plugin(app: tauri::AppHandle, state: State<'_, AppState>, id: S
         install::scan(&extracted, &mut found);
         let plan = install::plan_copies(&found, &name, settings.install_apps);
         if plan.is_empty() {
-            return Err("Nel pacchetto non ci sono plug-in per questo sistema.".into());
+            return Err(i18n::t("empty_package"));
         }
 
         emit_progress(&app2, &id2, "install", 0, 0);
@@ -306,7 +349,7 @@ async fn install_plugin(app: tauri::AppHandle, state: State<'_, AppState>, id: S
         remove.extend(dups);
         remove.retain(|p| p.exists());
 
-        let reason = format!("Alpha Plugin Manager vuole installare {name} {version}.");
+        let reason = i18n::tf("prompt_install", &[&name, &version]);
         install::run_privileged(&plan, &remove, &reason, &work)?;
 
         let info = InstalledInfo {
@@ -322,7 +365,7 @@ async fn install_plugin(app: tauri::AppHandle, state: State<'_, AppState>, id: S
         Ok(info)
     })
     .await
-    .map_err(|e| format!("Errore interno: {e}"))?;
+    .map_err(|e| i18n::tf("internal", &[&e]))?;
 
     emit_progress(&app, &id, if result.is_ok() { "done" } else { "error" }, 0, 0);
     result
@@ -332,9 +375,9 @@ async fn install_plugin(app: tauri::AppHandle, state: State<'_, AppState>, id: S
 async fn uninstall_plugin(state: State<'_, AppState>, id: String) -> Result<(), String> {
     let _guard = acquire(&state)?;
     let (cat, _) = catalog(&state, false).await;
-    let plugin = cat.plugins.iter().find(|p| p.id == id).cloned().ok_or("Plug-in non trovato.")?;
+    let plugin = cat.plugins.iter().find(|p| p.id == id).cloned().ok_or_else(|| i18n::t("not_in_catalog"))?;
     let st = install::load_state();
-    let info = installed_for(&plugin, &st).ok_or("Il plug-in non risulta installato.")?;
+    let info = installed_for(&plugin, &st).ok_or_else(|| i18n::t("not_installed"))?;
 
     tauri::async_runtime::spawn_blocking(move || -> Result<(), String> {
         let mut remove: Vec<std::path::PathBuf> = info
@@ -348,7 +391,7 @@ async fn uninstall_plugin(state: State<'_, AppState>, id: String) -> Result<(), 
         if cfg!(target_os = "windows") && app_dir.exists() {
             remove.push(app_dir);
         }
-        let reason = format!("Alpha Plugin Manager vuole disinstallare {}.", plugin.name);
+        let reason = i18n::tf("prompt_uninstall", &[&plugin.name]);
         if !remove.is_empty() {
             install::run_privileged(&[], &remove, &reason, &paths::work_dir())?;
         }
@@ -357,7 +400,7 @@ async fn uninstall_plugin(state: State<'_, AppState>, id: String) -> Result<(), 
         install::save_state(&st)
     })
     .await
-    .map_err(|e| format!("Errore interno: {e}"))?
+    .map_err(|e| i18n::tf("internal", &[&e]))?
 }
 
 #[tauri::command]
@@ -368,7 +411,7 @@ async fn activate_license(
     email: String,
 ) -> Result<LicenseInfo, String> {
     let (cat, _) = catalog(&state, false).await;
-    let plugin = cat.plugins.iter().find(|p| p.id == id).ok_or("Plug-in non trovato.")?;
+    let plugin = cat.plugins.iter().find(|p| p.id == id).ok_or_else(|| i18n::t("not_in_catalog"))?;
     let info = license::issue(&plugin.id, &plugin.name, &holder, &email)?;
     let _ = write_json("profile.json", &Profile { holder: holder.trim().into(), email: email.trim().to_lowercase() });
     Ok(info)
@@ -381,13 +424,14 @@ fn remove_license(id: String) -> Result<(), String> {
 
 #[tauri::command]
 fn set_settings(settings: Settings) -> Result<(), String> {
+    i18n::set_lang(&settings.language);
     write_json("settings.json", &settings)
 }
 
 #[tauri::command]
 fn open_url(url: String) -> Result<(), String> {
     if !(url.starts_with("https://") || url.starts_with("http://")) {
-        return Err("Indirizzo non valido.".into());
+        return Err(i18n::t("bad_url"));
     }
     open_target(&url, false)
 }
@@ -396,7 +440,7 @@ fn open_url(url: String) -> Result<(), String> {
 fn reveal_path(path: String) -> Result<(), String> {
     let p = std::path::PathBuf::from(&path);
     if !(paths::is_under_managed_root(&p) || p.starts_with(paths::licenses_dir()) || p == paths::licenses_dir()) {
-        return Err("Percorso non consentito.".into());
+        return Err(i18n::tf("path_not_allowed", &[&path]));
     }
     open_target(&path, p.exists() && p != paths::licenses_dir())
 }
@@ -430,6 +474,8 @@ fn open_target(target: &str, reveal: bool) -> Result<(), String> {
 }
 
 fn main() {
+    let settings: Settings = read_json("settings.json");
+    i18n::set_lang(&settings.language);
     tauri::Builder::default()
         .manage(AppState {
             client: github::client(),
@@ -444,6 +490,7 @@ fn main() {
             activate_license,
             remove_license,
             set_settings,
+            update_manager,
             open_url,
             reveal_path
         ])

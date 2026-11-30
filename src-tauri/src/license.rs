@@ -115,13 +115,13 @@ pub fn issue(product: &str, product_name: &str, holder: &str, email: &str) -> Re
     let holder = holder.trim();
     let email = email.trim().to_lowercase();
     if holder.is_empty() {
-        return Err("Inserisci il nome dell'intestatario.".into());
+        return Err(crate::i18n::t("lic_holder"));
     }
     if !valid_email(&email) {
-        return Err("Indirizzo email non valido.".into());
+        return Err(crate::i18n::t("lic_email"));
     }
     let sk = signing_key().ok_or_else(|| {
-        "Questa versione dell'app non può emettere licenze (chiave di firma non configurata).".to_string()
+        crate::i18n::t("lic_no_key")
     })?;
 
     let issued = crate::install::now_secs();
@@ -161,10 +161,10 @@ pub fn issue(product: &str, product_name: &str, holder: &str, email: &str) -> Re
         key,
         token,
     };
-    fs::create_dir_all(paths::licenses_dir()).map_err(|e| format!("Impossibile creare la cartella licenze: {e}"))?;
+    fs::create_dir_all(paths::licenses_dir()).map_err(|e| crate::i18n::tf("lic_folder", &[&e]))?;
     let json = serde_json::to_string_pretty(&file).map_err(|e| e.to_string())?;
-    fs::write(file_for(product), json).map_err(|e| format!("Impossibile salvare la licenza: {e}"))?;
-    load(product).ok_or_else(|| "Licenza salvata ma non leggibile.".to_string())
+    fs::write(file_for(product), json).map_err(|e| crate::i18n::tf("lic_save", &[&e]))?;
+    load(product).ok_or_else(|| crate::i18n::t("lic_unreadable"))
 }
 
 pub fn load(product: &str) -> Option<LicenseInfo> {

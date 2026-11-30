@@ -43,6 +43,9 @@ pub struct CatalogPlugin {
     /// platform ("macos" / "windows") -> regex matching the release asset name
     #[serde(default)]
     pub assets: HashMap<String, String>,
+    /// translations: language -> field -> text (tagline, category, description)
+    #[serde(default)]
+    pub i18n: HashMap<String, HashMap<String, String>>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -132,22 +135,22 @@ pub async fn latest_release(
         .timeout(Duration::from_secs(20))
         .send()
         .await
-        .map_err(|e| format!("Connessione a GitHub non riuscita ({e})"))?;
+        .map_err(|e| crate::i18n::tf("gh_connect", &[&e]))?;
 
     let status = resp.status().as_u16();
     if status == 404 {
-        return Err("Nessuna release pubblica: il repository è privato o non ha ancora release.".into());
+        return Err(crate::i18n::t("gh_no_release"));
     }
     if status == 403 || status == 429 {
-        return Err("Troppe richieste a GitHub in poco tempo: riprova tra qualche minuto.".into());
+        return Err(crate::i18n::t("gh_rate"));
     }
     if !(200..300).contains(&status) {
-        return Err(format!("GitHub ha risposto con errore {status}."));
+        return Err(crate::i18n::tf("gh_status", &[&status]));
     }
     let rel: GhRelease = resp
         .json()
         .await
-        .map_err(|e| format!("Risposta di GitHub non valida ({e})"))?;
+        .map_err(|e| crate::i18n::tf("gh_bad_response", &[&e]))?;
 
     let mut info = ReleaseInfo {
         version: strip_v(&rel.tag_name),
@@ -161,7 +164,7 @@ pub async fn latest_release(
         size: 0,
     };
     if let Some(pat) = asset_pattern {
-        let re = regex::Regex::new(pat).map_err(|e| format!("Pattern asset non valido: {e}"))?;
+        let re = regex::Regex::new(pat).map_err(|e| crate::i18n::tf("bad_pattern", &[&e]))?;
         if let Some(a) = rel.assets.iter().find(|a| re.is_match(&a.name)) {
             info.asset_name = Some(a.name.clone());
             info.asset_url = Some(a.browser_download_url.clone());

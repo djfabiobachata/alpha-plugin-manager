@@ -6,48 +6,116 @@
       "id": "alpha-d-nox",
       "name": "Alpha D-NOX",
       "tagline": "Neural voice denoiser / music restorer",
-      "category": "Restauro audio",
-      "description": "Riduttore di rumore neurale per la voce (DeepFilterNet3) e restauro di vecchie registrazioni musicali: toglie ronzii, fruscii, rumore di stanza, click e crackle mantenendo la voce naturale. Una sola manopola, D-NOX, per scegliere quanto rumore togliere. 13 preset di fabbrica per voce e musica.",
+      "category": "Audio restoration",
+      "description": "Neural noise reduction for voice (DeepFilterNet3) and restoration of old music recordings: removes hum, hiss, room noise, clicks and crackle while keeping the voice natural. A single D-NOX knob sets how much noise to remove. 13 factory presets for voice and music.",
       "repo": "djfabiobachata/alpha-d-nox",
       "image": "img/alpha-d-nox.jpg",
       "accent": "#e0242f",
-      "formats": ["VST3", "AU"],
-      "bundles": ["Alpha D-NOX"],
+      "formats": [
+        "VST3",
+        "AU"
+      ],
+      "bundles": [
+        "Alpha D-NOX"
+      ],
       "assets": {
         "macos": "^Alpha-D-NOX-macOS\\.zip$",
         "windows": "^Alpha-D-NOX-Windows\\.zip$"
+      },
+      "i18n": {
+        "it": {
+          "category": "Restauro audio",
+          "tagline": "Denoiser neurale per voce / restauro musicale",
+          "description": "Riduttore di rumore neurale per la voce (DeepFilterNet3) e restauro di vecchie registrazioni musicali: toglie ronzii, fruscii, rumore di stanza, click e crackle mantenendo la voce naturale. Una sola manopola, D-NOX, per scegliere quanto rumore togliere. 13 preset di fabbrica per voce e musica."
+        },
+        "es": {
+          "category": "Restauración de audio",
+          "tagline": "Reductor de ruido neuronal para voz / restaurador musical",
+          "description": "Reducción de ruido neuronal para voz (DeepFilterNet3) y restauración de grabaciones musicales antiguas: elimina zumbidos, siseo, ruido de sala, clics y crepitaciones manteniendo la voz natural. Un solo control, D-NOX, para elegir cuánto ruido quitar. 13 presets de fábrica para voz y música."
+        },
+        "de": {
+          "category": "Audio-Restaurierung",
+          "tagline": "Neuronaler Stimm-Denoiser / Musik-Restaurierung",
+          "description": "Neuronale Rauschunterdrückung für Stimmen (DeepFilterNet3) und Restaurierung alter Musikaufnahmen: entfernt Brummen, Rauschen, Raumgeräusche, Klicks und Knistern und lässt die Stimme natürlich klingen. Ein einziger D-NOX-Regler bestimmt, wie viel Rauschen entfernt wird. 13 Werks-Presets für Stimme und Musik."
+        }
       }
     },
     {
       "id": "alpha-d-verx",
       "name": "Alpha D-VERX",
       "tagline": "Spectral de-reverb processor",
-      "category": "Restauro audio",
-      "description": "De-riverbero spettrale in tempo reale per dialoghi e voci cantate: rimuove la stanza e il riverbero da podcast, interviste, dialoghi e voci registrate in ambienti non trattati. Manopola principale, sei bande regolabili con solo/delta/bypass, controllo di coda, prime riflessioni e presenza.",
+      "category": "Audio restoration",
+      "description": "Real-time spectral de-reverb for dialogue and sung vocals: removes room sound and reverb from podcasts, interviews, dialogue and vocals recorded in untreated spaces. Main knob, six adjustable bands with solo/delta/bypass, plus tail, early reflections and presence controls.",
       "repo": "djfabiobachata/alpha-d-verx",
       "image": "img/alpha-d-verx.jpg",
       "accent": "#e0242f",
-      "formats": ["VST3", "AU", "APP"],
-      "bundles": ["Alpha D-VERX"],
+      "formats": [
+        "VST3",
+        "AU",
+        "APP"
+      ],
+      "bundles": [
+        "Alpha D-VERX"
+      ],
       "assets": {
         "macos": "^Alpha-D-VERX-macOS\\.zip$",
         "windows": "^Alpha-D-VERX-Windows\\.zip$"
+      },
+      "i18n": {
+        "it": {
+          "category": "Restauro audio",
+          "tagline": "De-riverbero spettrale",
+          "description": "De-riverbero spettrale in tempo reale per dialoghi e voci cantate: rimuove la stanza e il riverbero da podcast, interviste, dialoghi e voci registrate in ambienti non trattati. Manopola principale, sei bande regolabili con solo/delta/bypass, controllo di coda, prime riflessioni e presenza."
+        },
+        "es": {
+          "category": "Restauración de audio",
+          "tagline": "Procesador espectral de des-reverberación",
+          "description": "Des-reverberación espectral en tiempo real para diálogos y voces cantadas: elimina la sala y la reverberación de pódcasts, entrevistas, diálogos y voces grabadas en espacios sin tratar. Control principal, seis bandas ajustables con solo/delta/bypass y controles de cola, primeras reflexiones y presencia."
+        },
+        "de": {
+          "category": "Audio-Restaurierung",
+          "tagline": "Spektraler De-Reverb-Prozessor",
+          "description": "Spektrales Echtzeit-De-Reverb für Dialoge und Gesang: entfernt Raumklang und Hall aus Podcasts, Interviews, Dialogen und Stimmen, die in unbehandelten Räumen aufgenommen wurden. Hauptregler, sechs einstellbare Bänder mit Solo/Delta/Bypass sowie Regler für Ausklang, frühe Reflexionen und Präsenz."
+        }
       }
     },
     {
       "id": "alpha-monster",
       "name": "Alpha Monster",
       "tagline": "Reference mixing & mastering",
-      "category": "Mix e mastering",
-      "description": "Mix e mastering a partire da un brano di riferimento. Alpha Monster Mix separa gli strumenti del riferimento con l'IA (Demucs v4, 6 stem) e ne ricava i parametri di mix; Alpha Monster Master (VST3/AU) analizza il mastering del riferimento e lo applica al tuo brano: match EQ, glue compressor, immagine stereo multibanda, limiter true-peak e loudness.",
+      "category": "Mixing & mastering",
+      "description": "Mixing and mastering from a reference track. Alpha Monster Mix separates the reference into instruments with AI (Demucs v4, 6 stems) and derives the mix settings; Alpha Monster Master (VST3/AU) analyses the reference master and applies it to your track: match EQ, glue compressor, multiband stereo image, true-peak limiter and loudness.",
       "repo": "djfabiobachata/Alpha-Monster",
       "image": "img/alpha-monster.jpg",
       "accent": "#e0242f",
-      "formats": ["VST3", "AU", "APP"],
-      "bundles": ["Alpha Monster Master"],
+      "formats": [
+        "VST3",
+        "AU",
+        "APP"
+      ],
+      "bundles": [
+        "Alpha Monster Master"
+      ],
       "assets": {
         "macos": "^AlphaMonster-[0-9.]+-macOS\\.zip$",
         "windows": "^AlphaMonster-[0-9.]+-Windows\\.zip$"
+      },
+      "i18n": {
+        "it": {
+          "category": "Mix e mastering",
+          "tagline": "Mix e mastering da un brano di riferimento",
+          "description": "Mix e mastering a partire da un brano di riferimento. Alpha Monster Mix separa gli strumenti del riferimento con l'IA (Demucs v4, 6 stem) e ne ricava i parametri di mix; Alpha Monster Master (VST3/AU) analizza il mastering del riferimento e lo applica al tuo brano: match EQ, glue compressor, immagine stereo multibanda, limiter true-peak e loudness."
+        },
+        "es": {
+          "category": "Mezcla y masterización",
+          "tagline": "Mezcla y masterización por referencia",
+          "description": "Mezcla y masterización a partir de un tema de referencia. Alpha Monster Mix separa los instrumentos de la referencia con IA (Demucs v4, 6 stems) y obtiene los ajustes de mezcla; Alpha Monster Master (VST3/AU) analiza el máster de referencia y lo aplica a tu tema: match EQ, compresor glue, imagen estéreo multibanda, limitador true-peak y loudness."
+        },
+        "de": {
+          "category": "Mixing & Mastering",
+          "tagline": "Mixing & Mastering nach Referenz",
+          "description": "Mixing und Mastering anhand eines Referenztracks. Alpha Monster Mix trennt die Referenz per KI in Instrumente (Demucs v4, 6 Stems) und leitet daraus die Mix-Einstellungen ab; Alpha Monster Master (VST3/AU) analysiert das Referenz-Master und überträgt es auf deinen Track: Match-EQ, Glue-Kompressor, Multiband-Stereobild, True-Peak-Limiter und Lautheit."
+        }
       }
     }
   ]

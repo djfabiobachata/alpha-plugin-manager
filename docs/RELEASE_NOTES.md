@@ -1,15 +1,15 @@
-**Alpha Plugin Manager**: l'app per scaricare, aggiornare e attivare tutti i plug-in Alpha Audio (macOS Apple Silicon + Intel, Windows x64).
+**Alpha Plugin Manager**: download, update and activate every Alpha Audio plug-in (macOS Apple Silicon + Intel, Windows x64).
 
-🇮🇹 **Download**
-- **macOS**: `Alpha-Plugin-Manager-macOS.dmg` (oppure `Alpha-Plugin-Manager-macOS.zip`). Trascina l'app in *Applicazioni*. Al primo avvio macOS dice che non può verificare lo sviluppatore: clicca **Fine**, poi *Impostazioni di Sistema → Privacy e sicurezza →* **Apri comunque**. Serve solo la prima volta.
-- **Windows**: `Alpha-Plugin-Manager-Windows-Setup.exe`. Se compare *"Windows ha protetto il PC"*, clicca **Ulteriori informazioni → Esegui comunque**.
-
-**Cosa fa**
-- Mostra tutti i plug-in Alpha Audio con l'ultima versione pubblicata su GitHub.
-- **Installa** e **aggiorna** con un clic: VST3 e AU nelle cartelle di sistema (viste da FL Studio, DaVinci Resolve, Logic, Ableton, Cubase…), più le app standalone.
-- **Licenze**: per ora gratuite; nome + email e la licenza viene firmata digitalmente e salvata sul computer.
-- I plug-in nuovi compaiono da soli: il catalogo è online.
+**New in 1.1.0**
+- 🌍 English by default, plus **Italiano, Español, Deutsch** (language keys in the SYSTEM panel or in SETUP).
+- 🔄 **One-click self-update**: when a new version is out, press *UPDATE NOW*. On macOS the app replaces itself and restarts; on Windows the installer opens and the app closes.
 
 🇬🇧 **Download**
-- **macOS**: `Alpha-Plugin-Manager-macOS.dmg` (or `.zip`). Drag the app to *Applications*. On first launch click **Done**, then *System Settings → Privacy & Security →* **Open Anyway**.
+- **macOS**: `Alpha-Plugin-Manager-macOS.dmg` (or `.zip`). Drag the app to *Applications*. On first launch click **Done**, then *System Settings → Privacy & Security →* **Open Anyway** (first time only).
 - **Windows**: `Alpha-Plugin-Manager-Windows-Setup.exe`. If SmartScreen appears: **More info → Run anyway**.
+
+🇮🇹 **Novità**: app in inglese con italiano, spagnolo e tedesco; aggiornamento dell'app con un clic (*AGGIORNA ORA*). Su Mac trascina l'app in *Applicazioni*; al primo avvio *Impostazioni di Sistema → Privacy e sicurezza → Apri comunque*. Su Windows: *Ulteriori informazioni → Esegui comunque*.
+
+🇪🇸 **Novedades**: app en inglés con italiano, español y alemán; autoactualización con un clic (*ACTUALIZAR AHORA*). En Mac arrastra la app a *Aplicaciones*; en el primer arranque *Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente*. En Windows: *Más información → Ejecutar de todas formas*.
+
+🇩🇪 **Neu**: App auf Englisch mit Italienisch, Spanisch und Deutsch; Selbst-Update mit einem Klick (*JETZT AKTUALISIEREN*). Auf dem Mac die App in *Programme* ziehen; beim ersten Start *Systemeinstellungen → Datenschutz & Sicherheit → Trotzdem öffnen*. Unter Windows: *Weitere Informationen → Trotzdem ausführen*.

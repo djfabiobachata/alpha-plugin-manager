@@ -47,7 +47,7 @@ pub fn load_state() -> InstalledState {
 pub fn save_state(st: &InstalledState) -> Result<(), String> {
     fs::create_dir_all(paths::data_dir()).map_err(|e| e.to_string())?;
     let json = serde_json::to_string_pretty(st).map_err(|e| e.to_string())?;
-    fs::write(state_file(), json).map_err(|e| format!("Impossibile salvare lo stato: {e}"))
+    fs::write(state_file(), json).map_err(|e| crate::i18n::tf("save_state", &[&e]))
 }
 
 pub fn now_secs() -> u64 {
@@ -129,12 +129,9 @@ pub fn extract_zip(zip_path: &Path, dest: &Path) -> Result<(), String> {
             .arg(zip_path)
             .arg(dest)
             .output()
-            .map_err(|e| format!("Impossibile avviare ditto: {e}"))?;
+            .map_err(|e| crate::i18n::tf("archive_damaged", &[&e]))?;
         if !out.status.success() {
-            return Err(format!(
-                "Archivio danneggiato: {}",
-                String::from_utf8_lossy(&out.stderr).trim()
-            ));
+            return Err(crate::i18n::tf("archive_damaged", &[&String::from_utf8_lossy(&out.stderr).trim()]));
         }
         return Ok(());
     }
@@ -143,7 +140,7 @@ pub fn extract_zip(zip_path: &Path, dest: &Path) -> Result<(), String> {
     {
         let file = fs::File::open(zip_path).map_err(|e| e.to_string())?;
         let mut archive =
-            zip::ZipArchive::new(file).map_err(|e| format!("Archivio danneggiato: {e}"))?;
+            zip::ZipArchive::new(file).map_err(|e| crate::i18n::tf("archive_damaged", &[&e]))?;
         for i in 0..archive.len() {
             let mut entry = archive.by_index(i).map_err(|e| e.to_string())?;
             let raw = entry.name().replace('\\', "/");
@@ -295,7 +292,7 @@ pub fn plan_copies(found: &[Found], plugin_name: &str, install_apps: bool) -> Ve
 // Privileged copy / delete
 
 #[allow(dead_code)]
-fn sh_quote(s: &str) -> String {
+pub(crate) fn sh_quote(s: &str) -> String {
     format!("'{}'", s.replace('\'', "'\\''"))
 }
 
@@ -305,7 +302,7 @@ fn ps_quote(s: &str) -> String {
 }
 
 #[allow(dead_code)]
-fn applescript_string(s: &str) -> String {
+pub(crate) fn applescript_string(s: &str) -> String {
     format!("\"{}\"", s.replace('\\', "\\\\").replace('"', "\\\""))
 }
 
@@ -318,12 +315,12 @@ pub fn run_privileged(
 ) -> Result<(), String> {
     for r in remove {
         if !paths::is_under_managed_root(r) {
-            return Err(format!("Percorso non consentito: {}", r.display()));
+            return Err(crate::i18n::tf("path_not_allowed", &[&r.display()]));
         }
     }
     for (_, d) in plan {
         if !paths::is_under_managed_root(d) {
-            return Err(format!("Destinazione non consentita: {}", d.display()));
+            return Err(crate::i18n::tf("path_not_allowed", &[&d.display()]));
         }
     }
     fs::create_dir_all(work).map_err(|e| e.to_string())?;
@@ -358,14 +355,14 @@ pub fn run_privileged(
             .arg("-e")
             .arg(apple)
             .output()
-            .map_err(|e| format!("Impossibile chiedere la password: {e}"))?;
+            .map_err(|e| crate::i18n::tf("cannot_prompt", &[&e]))?;
         let _ = fs::remove_file(&script);
         if !out.status.success() {
             let err = String::from_utf8_lossy(&out.stderr).to_string();
             if err.contains("-128") {
-                return Err("Operazione annullata: serve la password del Mac.".into());
+                return Err(crate::i18n::t("cancelled_mac"));
             }
-            return Err(format!("Copia non riuscita: {}", err.trim()));
+            return Err(crate::i18n::tf("copy_failed", &[&err.trim()]));
         }
         return Ok(());
     }
@@ -411,7 +408,7 @@ pub fn run_privileged(
             .args(["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", &launcher])
             .creation_flags(CREATE_NO_WINDOW)
             .output()
-            .map_err(|e| format!("Impossibile avviare PowerShell: {e}"))?;
+            .map_err(|e| crate::i18n::tf("no_powershell", &[&e]))?;
         let _ = fs::remove_file(&script);
         let result = fs::read_to_string(&marker).unwrap_or_default();
         let _ = fs::remove_file(&marker);
@@ -420,9 +417,9 @@ pub fn run_privileged(
             return Ok(());
         }
         if result.is_empty() {
-            return Err("Operazione annullata: serve l'autorizzazione di amministratore.".into());
+            return Err(crate::i18n::t("cancelled_win"));
         }
-        return Err(format!("Copia non riuscita: {}", result.trim_start_matches("ERR ").trim()));
+        return Err(crate::i18n::tf("copy_failed", &[&result.trim_start_matches("ERR ").trim()]));
     }
 
     #[allow(unreachable_code)]

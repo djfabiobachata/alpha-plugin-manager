@@ -77,6 +77,20 @@ cargo test
 npx @tauri-apps/cli@2 dev
 ```
 
-Per vedere solo la grafica basta aprire `ui/index.html` in un browser: usa dati di prova.
+Per vedere solo la grafica basta aprire `ui/index.html` in un browser: usa dati di prova
+(`?lang=it|es|de` per la lingua, `?mgr=1` per l'avviso di aggiornamento).
+
+## Lingue
+
+Inglese predefinito, più italiano, spagnolo e tedesco:
+- testi dell'interfaccia: `ui/i18n.js`
+- messaggi del motore (errori, richiesta password): `src-tauri/src/i18n.rs`
+- descrizioni dei plug-in: campo `i18n` di ogni voce in `catalog.json` (senza traduzione si usa l'inglese)
+
+## Aggiornamento automatico dell'app
+
+A ogni avvio l'app controlla l'ultima Release di questo repository. Se è più nuova compare la striscia
+*UPDATE NOW*: su macOS l'app scarica `Alpha-Plugin-Manager-macOS.zip`, si sostituisce e si riavvia;
+su Windows scarica e avvia `Alpha-Plugin-Manager-Windows-Setup.exe` e si chiude.
 
 Font: Michroma, Share Tech Mono, Barlow Condensed (SIL Open Font License, vedi `ui/fonts/`).
