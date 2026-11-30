@@ -212,13 +212,15 @@ mod tests {
     #[test]
     fn embedded_catalog_parses_and_patterns_match() {
         let c = embedded_catalog();
-        assert!(c.plugins.len() >= 3);
+        assert!(c.plugins.len() >= 4);
         let names = [
             ("alpha-d-nox", "macos", "Alpha-D-NOX-macOS.zip", "Alpha-D-NOX-CLI-macOS.zip"),
             ("alpha-d-nox", "windows", "Alpha-D-NOX-Windows.zip", "Alpha-D-NOX-CLI-Windows.zip"),
             ("alpha-monster", "macos", "AlphaMonster-1.1.0-macOS.zip", "AlphaMonster-1.1.0-macOS.pkg"),
             ("alpha-monster", "windows", "AlphaMonster-1.1.0-Windows.zip", "AlphaMonster-1.1.0-Windows-Setup.exe"),
             ("alpha-d-verx", "macos", "Alpha-D-VERX-macOS.zip", "x"),
+            ("alpha-cox", "macos", "Alpha-COX-1.0.1-macOS.zip", "Alpha-COX-1.0.1-macOS.pkg"),
+            ("alpha-cox", "windows", "Alpha-COX-1.0.1-Windows.zip", "Alpha-COX-1.0.1-Windows-Setup.exe"),
         ];
         for (id, plat, good, bad) in names {
             let p = c.plugins.iter().find(|p| p.id == id).unwrap();

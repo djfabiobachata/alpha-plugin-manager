@@ -7,6 +7,7 @@ L'app desktop (macOS + Windows) per **scaricare, aggiornare e attivare** tutti i
 | Alpha D-NOX | [djfabiobachata/alpha-d-nox](https://github.com/djfabiobachata/alpha-d-nox) |
 | Alpha D-VERX | [djfabiobachata/alpha-d-verx](https://github.com/djfabiobachata/alpha-d-verx) |
 | Alpha Monster | [djfabiobachata/Alpha-Monster](https://github.com/djfabiobachata/Alpha-Monster) |
+| Alpha COX | [djfabiobachata/Alpha-COX](https://github.com/djfabiobachata/Alpha-COX) |
 
 Scarica l'app dalla pagina [Releases](../../releases/latest).
 

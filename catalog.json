@@ -117,6 +117,45 @@
           "description": "Mixing und Mastering anhand eines Referenztracks. Alpha Monster Mix trennt die Referenz per KI in Instrumente (Demucs v4, 6 Stems) und leitet daraus die Mix-Einstellungen ab; Alpha Monster Master (VST3/AU) analysiert das Referenz-Master und überträgt es auf deinen Track: Match-EQ, Glue-Kompressor, Multiband-Stereobild, True-Peak-Limiter und Lautheit."
         }
       }
+    },
+    {
+      "id": "alpha-cox",
+      "name": "Alpha COX",
+      "tagline": "Dynamic range compressor",
+      "category": "Dynamics",
+      "description": "Professional dynamic range compressor with 8 styles (Clean, Classic, Opto, Vocal, Mastering, Bus, Punch, Pumping). Threshold, ratio, knee and range; attack, release, adaptive auto release, hold and up to 20 ms lookahead; internal/external sidechain with HP/LP filters and bell EQ for de-essing; stereo link and Mid/Side; Warm or Punch saturation; oversampling, auto gain and mix for parallel compression.",
+      "repo": "djfabiobachata/Alpha-COX",
+      "image": "https://raw.githubusercontent.com/djfabiobachata/Alpha-COX/main/docs/screenshot.png",
+      "accent": "#e0242f",
+      "formats": [
+        "VST3",
+        "AU",
+        "APP"
+      ],
+      "bundles": [
+        "Alpha COX"
+      ],
+      "assets": {
+        "macos": "^Alpha-COX-[0-9.]+-macOS\\.zip$",
+        "windows": "^Alpha-COX-[0-9.]+-Windows\\.zip$"
+      },
+      "i18n": {
+        "it": {
+          "category": "Dinamica",
+          "tagline": "Compressore di dinamica",
+          "description": "Compressore di dinamica professionale con 8 stili (Clean, Classic, Opto, Vocal, Mastering, Bus, Punch, Pumping). Threshold, ratio, knee e range; attack, release, auto release adattivo, hold e lookahead fino a 20 ms; sidechain interno/esterno con filtri HP/LP ed EQ a campana per il de-essing; stereo link e Mid/Side; saturazione Warm o Punch; oversampling, auto gain e mix per la compressione parallela."
+        },
+        "es": {
+          "category": "Dinámica",
+          "tagline": "Compresor de rango dinámico",
+          "description": "Compresor de rango dinámico profesional con 8 estilos (Clean, Classic, Opto, Vocal, Mastering, Bus, Punch, Pumping). Threshold, ratio, knee y range; attack, release, auto release adaptativo, hold y lookahead de hasta 20 ms; sidechain interno/externo con filtros HP/LP y EQ de campana para de-essing; stereo link y Mid/Side; saturación Warm o Punch; oversampling, auto gain y mix para compresión en paralelo."
+        },
+        "de": {
+          "category": "Dynamik",
+          "tagline": "Dynamikkompressor",
+          "description": "Professioneller Dynamikkompressor mit 8 Modi (Clean, Classic, Opto, Vocal, Mastering, Bus, Punch, Pumping). Threshold, Ratio, Knee und Range; Attack, Release, adaptives Auto-Release, Hold und bis zu 20 ms Lookahead; interner/externer Sidechain mit HP/LP-Filtern und Glocken-EQ zum De-Essing; Stereo-Link und Mid/Side; Warm- oder Punch-Sättigung; Oversampling, Auto-Gain und Mix für Parallelkompression."
+        }
+      }
     }
   ]
 }
