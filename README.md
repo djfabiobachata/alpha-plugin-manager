@@ -9,6 +9,7 @@ L'app desktop (macOS + Windows) per **scaricare, aggiornare e attivare** tutti i
 | Alpha Monster | [djfabiobachata/Alpha-Monster](https://github.com/djfabiobachata/Alpha-Monster) |
 | Alpha COX | [djfabiobachata/Alpha-COX](https://github.com/djfabiobachata/Alpha-COX) |
 | Alpha EQxtreme | [djfabiobachata/Alpha-EQxtreme](https://github.com/djfabiobachata/Alpha-EQxtreme) |
+| Alpha DJ Bud (app, solo Mac) | [djfabiobachata/Alpha-DJ-Bud](https://github.com/djfabiobachata/Alpha-DJ-Bud) |
 
 Scarica l'app dalla pagina [Releases](../../releases/latest).
 
@@ -59,6 +60,20 @@ catalog.json (questo repo)          GitHub Releases di ogni plug-in
   "assets": { "macos": "^Alpha-Nuovo-macOS\\.zip$", "windows": "^Alpha-Nuovo-Windows\\.zip$" }
 }
 ```
+
+## Aggiungere un'app con il suo installer
+
+Le app che si installano con uno script proprio (come Alpha DJ Bud) vanno nella lista `apps` del catalogo,
+così le versioni del Manager precedenti alla 1.2.0 le ignorano. Campi in più rispetto ai plug-in:
+
+```json
+"install": "script",
+"script": { "macos": "Install Alpha DJ Bud.command" },
+"detect": ["~/Applications/Alpha DJ Bud.app"]
+```
+
+Il Manager scarica lo zip, esegue lo script come utente (senza password) e riconosce l'app installata,
+con la sua versione, dal percorso in `detect`. La disinstallazione toglie solo quei percorsi e lascia i dati dell'utente.
 
 ## Pubblicare una nuova versione dell'app
 

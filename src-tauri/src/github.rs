@@ -17,6 +17,19 @@ pub struct Catalog {
     #[serde(default)]
     pub publisher: String,
     pub plugins: Vec<CatalogPlugin>,
+    /// Stand-alone apps (installed by their own script). Kept apart from `plugins`
+    /// so that manager versions older than 1.2.0 simply ignore them.
+    #[serde(default)]
+    pub apps: Vec<CatalogPlugin>,
+}
+
+impl Catalog {
+    /// Plug-ins and apps in one list.
+    pub fn merged(mut self) -> Catalog {
+        let apps = std::mem::take(&mut self.apps);
+        self.plugins.extend(apps);
+        self
+    }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -46,6 +59,20 @@ pub struct CatalogPlugin {
     /// translations: language -> field -> text (tagline, category, description)
     #[serde(default)]
     pub i18n: HashMap<String, HashMap<String, String>>,
+    /// "script": the package carries its own installer (platform -> script file name in `script`)
+    #[serde(default)]
+    pub install: Option<String>,
+    #[serde(default)]
+    pub script: HashMap<String, String>,
+    /// Where the installed app lives ("~/" = home folder), used to detect it and its version.
+    #[serde(default)]
+    pub detect: Vec<String>,
+}
+
+impl CatalogPlugin {
+    pub fn is_script(&self) -> bool {
+        self.install.as_deref() == Some("script")
+    }
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -94,7 +121,9 @@ pub fn client() -> reqwest::Client {
 }
 
 pub fn embedded_catalog() -> Catalog {
-    serde_json::from_str(EMBEDDED_CATALOG).expect("embedded catalog.json is valid")
+    serde_json::from_str::<Catalog>(EMBEDDED_CATALOG)
+        .expect("embedded catalog.json is valid")
+        .merged()
 }
 
 /// Online catalog (so new plug-ins appear without updating the app), embedded copy as fallback.
@@ -113,13 +142,14 @@ pub async fn load_catalog(client: &reqwest::Client) -> (Catalog, bool) {
     }
     .await;
     match online {
-        Some(c) if !c.plugins.is_empty() => (c, true),
+        Some(c) if !c.plugins.is_empty() => (c.merged(), true),
         _ => (embedded_catalog(), false),
     }
 }
 
 pub fn strip_v(tag: &str) -> String {
-    tag.trim().trim_start_matches(|c| c == 'v' || c == 'V').to_string()
+    // also accepts tags written like "v.2.0.1"
+    tag.trim().trim_start_matches(|c| c == 'v' || c == 'V' || c == '.').to_string()
 }
 
 /// Latest published release of `repo`, with the asset for this platform chosen by `asset_pattern`.
@@ -207,12 +237,16 @@ mod tests {
         assert_eq!(cmp_versions("1.10.0", "1.9.0"), Greater);
         assert_eq!(cmp_versions("1.1", "1.1.0"), Equal);
         assert_eq!(cmp_versions("1.0.0", "v1.0.1"), Less);
+        assert_eq!(strip_v("v.2.0.1"), "2.0.1");
+        assert_eq!(cmp_versions("v.2.0.1", "2.0.0"), Greater);
     }
 
     #[test]
     fn embedded_catalog_parses_and_patterns_match() {
         let c = embedded_catalog();
-        assert!(c.plugins.len() >= 5);
+        assert!(c.plugins.len() >= 6);
+        let bud = c.plugins.iter().find(|p| p.id == "alpha-dj-bud").unwrap();
+        assert!(bud.is_script() && bud.script.contains_key("macos") && !bud.assets.contains_key("windows"));
         let names = [
             ("alpha-d-nox", "macos", "Alpha-D-NOX-macOS.zip", "Alpha-D-NOX-CLI-macOS.zip"),
             ("alpha-d-nox", "windows", "Alpha-D-NOX-Windows.zip", "Alpha-D-NOX-CLI-Windows.zip"),
@@ -222,6 +256,7 @@ mod tests {
             ("alpha-cox", "macos", "Alpha-COX-1.0.1-macOS.zip", "Alpha-COX-1.0.1-macOS.pkg"),
             ("alpha-cox", "windows", "Alpha-COX-1.0.1-Windows.zip", "Alpha-COX-1.0.1-Windows-Setup.exe"),
             ("alpha-eqxtreme", "macos", "Alpha-EQxtreme-1.0.0-macOS.zip", "Alpha-EQxtreme-1.0.0-macOS.pkg"),
+            ("alpha-dj-bud", "macos", "Alpha-DJ-Bud-v2.0.1.zip", "Alpha-DJ-Bud-v2.0.1.tar.gz"),
             ("alpha-eqxtreme", "windows", "Alpha-EQxtreme-1.0.0-Windows.zip", "Alpha-EQxtreme-1.0.0-Windows-Setup.exe"),
         ];
         for (id, plat, good, bad) in names {

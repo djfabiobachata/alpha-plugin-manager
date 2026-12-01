@@ -153,7 +153,7 @@ fn installed_for(p: &CatalogPlugin, st: &install::InstalledState) -> Option<Inst
             return Some(i.clone());
         }
     }
-    install::detect_existing(&p.bundles)
+    install::detect_existing(&p.bundles, &p.detect)
 }
 
 #[tauri::command]
@@ -319,10 +319,42 @@ async fn install_plugin(app: tauri::AppHandle, state: State<'_, AppState>, id: S
     let id2 = id.clone();
     let name = plugin.name.clone();
     let version = rel.version.clone();
+    let plugin2 = plugin.clone();
     let result = tauri::async_runtime::spawn_blocking(move || -> Result<InstalledInfo, String> {
         emit_progress(&app2, &id2, "extract", 0, 0);
         let extracted = work.join("x");
         install::extract_zip(&zip_path, &extracted)?;
+
+        // Apps that carry their own installer (e.g. Alpha DJ Bud): run it as the current user.
+        if plugin2.is_script() {
+            let script_name = plugin2
+                .script
+                .get(paths::platform())
+                .cloned()
+                .ok_or_else(|| i18n::t("not_for_system"))?;
+            let script = install::find_file(&extracted, &script_name)
+                .ok_or_else(|| i18n::tf("no_script", &[&script_name]))?;
+            emit_progress(&app2, &id2, "script", 0, 0);
+            install::run_script(&script)?;
+            let paths_found: Vec<String> = plugin2
+                .detect
+                .iter()
+                .map(|d| install::expand_home(d))
+                .filter(|p| p.exists())
+                .map(|p| p.to_string_lossy().to_string())
+                .collect();
+            let info = InstalledInfo {
+                version: version.clone(),
+                installed_at: install::now_secs(),
+                paths: paths_found,
+                managed: true,
+            };
+            let mut st = install::load_state();
+            st.plugins.insert(id2.clone(), info.clone());
+            install::save_state(&st)?;
+            let _ = std::fs::remove_dir_all(&work);
+            return Ok(info);
+        }
         let mut found = Vec::new();
         install::scan(&extracted, &mut found);
         let plan = install::plan_copies(&found, &name, settings.install_apps);
@@ -380,6 +412,19 @@ async fn uninstall_plugin(state: State<'_, AppState>, id: String) -> Result<(), 
     let info = installed_for(&plugin, &st).ok_or_else(|| i18n::t("not_installed"))?;
 
     tauri::async_runtime::spawn_blocking(move || -> Result<(), String> {
+        if plugin.is_script() {
+            // user-level app: remove only the paths the catalog declares (user data is kept)
+            let allowed: Vec<std::path::PathBuf> = plugin.detect.iter().map(|d| install::expand_home(d)).collect();
+            for p in info.paths.iter().map(std::path::PathBuf::from) {
+                if allowed.contains(&p) && p.exists() {
+                    let r = if p.is_dir() { std::fs::remove_dir_all(&p) } else { std::fs::remove_file(&p) };
+                    r.map_err(|e| i18n::tf("copy_failed", &[&e]))?;
+                }
+            }
+            let mut st = install::load_state();
+            st.plugins.remove(&id);
+            return install::save_state(&st);
+        }
         let mut remove: Vec<std::path::PathBuf> = info
             .paths
             .iter()

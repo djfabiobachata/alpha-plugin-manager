@@ -196,5 +196,48 @@
         }
       }
     }
+  ],
+  "apps": [
+    {
+      "id": "alpha-dj-bud",
+      "name": "Alpha DJ Bud",
+      "tagline": "AI next-track assistant for DJs",
+      "category": "DJ tools",
+      "description": "Next-track assistant for Bachata, Salsa and Zouk DJs on Mac, with djay Pro, VirtualDJ, rekordbox, Serato DJ and Traktor Pro. It reads the track on air and suggests the next ones in real time: harmonic matches on the Camelot wheel, within ±4 BPM, never the same artist twice. It learns your taste set after set, and a compact MINI window stays on top of your DJ software. Requires Python 3 (the installer sets up the rest; internet needed the first time).",
+      "repo": "djfabiobachata/Alpha-DJ-Bud",
+      "image": "https://raw.githubusercontent.com/djfabiobachata/Alpha-DJ-Bud/main/docs/screenshot-full.png",
+      "accent": "#e0242f",
+      "formats": [
+        "APP"
+      ],
+      "bundles": [],
+      "assets": {
+        "macos": "^Alpha-DJ-Bud-v[0-9.]+\\.zip$"
+      },
+      "install": "script",
+      "script": {
+        "macos": "Install Alpha DJ Bud.command"
+      },
+      "detect": [
+        "~/Applications/Alpha DJ Bud.app"
+      ],
+      "i18n": {
+        "it": {
+          "category": "Strumenti DJ",
+          "tagline": "Assistente IA per il prossimo brano",
+          "description": "Assistente per il prossimo brano per DJ di Bachata, Salsa e Zouk su Mac, con djay Pro, VirtualDJ, rekordbox, Serato DJ e Traktor Pro. Legge il brano in onda e suggerisce i successivi in tempo reale: compatibilità armonica sulla ruota Camelot, entro ±4 BPM, mai lo stesso artista due volte. Impara i tuoi gusti set dopo set, e la finestra MINI compatta resta sopra il software DJ. Richiede Python 3 (al resto pensa l'installer; serve internet la prima volta)."
+        },
+        "es": {
+          "category": "Herramientas DJ",
+          "tagline": "Asistente con IA para el siguiente tema",
+          "description": "Asistente para el siguiente tema para DJs de Bachata, Salsa y Zouk en Mac, con djay Pro, VirtualDJ, rekordbox, Serato DJ y Traktor Pro. Lee el tema que suena y sugiere los siguientes en tiempo real: combinaciones armónicas en la rueda Camelot, dentro de ±4 BPM, nunca el mismo artista dos veces. Aprende tus gustos set tras set, y la ventana MINI compacta queda encima del software DJ. Requiere Python 3 (el instalador prepara el resto; hace falta internet la primera vez)."
+        },
+        "de": {
+          "category": "DJ-Tools",
+          "tagline": "KI-Assistent für den nächsten Track",
+          "description": "Assistent für den nächsten Track für Bachata-, Salsa- und Zouk-DJs auf dem Mac, mit djay Pro, VirtualDJ, rekordbox, Serato DJ und Traktor Pro. Er liest den laufenden Track und schlägt in Echtzeit die nächsten vor: harmonisch passend auf dem Camelot-Rad, innerhalb von ±4 BPM, nie zweimal derselbe Künstler. Er lernt deinen Geschmack Set für Set, und das kompakte MINI-Fenster bleibt über der DJ-Software. Benötigt Python 3 (den Rest richtet das Installationsprogramm ein; beim ersten Mal ist Internet nötig)."
+        }
+      }
+    }
   ]
 }

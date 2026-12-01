@@ -78,7 +78,40 @@ fn read_bundle_version(bundle: &Path) -> Option<String> {
     None
 }
 
-pub fn detect_existing(bundles: &[String]) -> Option<InstalledInfo> {
+/// "~/x" -> home/x
+pub fn expand_home(p: &str) -> PathBuf {
+    match p.strip_prefix("~/") {
+        Some(rest) => dirs::home_dir().unwrap_or_default().join(rest),
+        None => PathBuf::from(p),
+    }
+}
+
+/// Plug-in bundles in the plug-in folders, plus the app paths listed in `detect`.
+pub fn detect_existing(bundles: &[String], detect: &[String]) -> Option<InstalledInfo> {
+    let mut found = Vec::new();
+    let mut version: Option<String> = None;
+    for d in detect {
+        let p = expand_home(d);
+        if p.exists() {
+            if version.is_none() {
+                version = read_bundle_version(&p);
+            }
+            found.push(p.to_string_lossy().to_string());
+        }
+    }
+    if let Some(mut info) = detect_bundles(bundles) {
+        if version.is_none() {
+            version = Some(info.version.clone()).filter(|v| !v.is_empty());
+        }
+        found.append(&mut info.paths);
+    }
+    if found.is_empty() {
+        return None;
+    }
+    Some(InstalledInfo { version: version.unwrap_or_default(), installed_at: 0, paths: found, managed: false })
+}
+
+fn detect_bundles(bundles: &[String]) -> Option<InstalledInfo> {
     let mut dirs = vec![paths::vst3_dir()];
     if !paths::au_dir().as_os_str().is_empty() {
         dirs.push(paths::au_dir());
@@ -109,6 +142,54 @@ pub fn detect_existing(bundles: &[String]) -> Option<InstalledInfo> {
         paths: found,
         managed: false,
     })
+}
+
+// ---------------------------------------------------------------------------
+// Apps that bring their own installer script (e.g. Alpha DJ Bud)
+
+pub fn find_file(dir: &Path, name: &str) -> Option<PathBuf> {
+    for e in fs::read_dir(dir).ok()?.flatten() {
+        let p = e.path();
+        let n = p.file_name()?.to_string_lossy().to_string();
+        if n.starts_with("__MACOSX") {
+            continue;
+        }
+        if n == name && p.is_file() {
+            return Some(p);
+        }
+        if p.is_dir() {
+            if let Some(f) = find_file(&p, name) {
+                return Some(f);
+            }
+        }
+    }
+    None
+}
+
+/// Runs the package's own installer as the current user (no administrator rights).
+pub fn run_script(script: &Path) -> Result<(), String> {
+    let dir = script.parent().unwrap_or(Path::new("."));
+    #[cfg(target_os = "windows")]
+    let out = Command::new("cmd.exe")
+        .arg("/C")
+        .arg(script)
+        .current_dir(dir)
+        .creation_flags(CREATE_NO_WINDOW)
+        .output();
+    #[cfg(not(target_os = "windows"))]
+    let out = Command::new("/bin/bash").arg(script).current_dir(dir).output();
+
+    let out = out.map_err(|e| crate::i18n::tf("upd_launch", &[&e]))?;
+    if out.status.success() {
+        return Ok(());
+    }
+    let mut text = String::from_utf8_lossy(&out.stderr).to_string();
+    if text.trim().is_empty() {
+        text = String::from_utf8_lossy(&out.stdout).to_string();
+    }
+    let tail: Vec<&str> = text.lines().filter(|l| !l.trim().is_empty()).collect();
+    let tail = tail[tail.len().saturating_sub(3)..].join(" / ");
+    Err(crate::i18n::tf("script_failed", &[&tail]))
 }
 
 // ---------------------------------------------------------------------------

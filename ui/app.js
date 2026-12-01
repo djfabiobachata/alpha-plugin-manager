@@ -167,7 +167,7 @@
     let stateHtml, mainBtn;
     switch (s) {
       case "busy": {
-        const label = { download: T("st_download"), extract: T("st_extract"), install: T("st_install"), remove: T("st_remove") }[b.stage] || T("st_wait");
+        const label = { download: T("st_download"), extract: T("st_extract"), install: T("st_install"), script: T("st_install"), remove: T("st_remove") }[b.stage] || T("st_wait");
         const pct = b.total ? Math.round((b.downloaded / b.total) * 100) : null;
         const isDl = b.stage === "download" && pct != null;
         stateHtml = `<div class="state"><span class="led on blink"></span>${esc(label)}${isDl ? ` ${pct}%  ·  ${mb(b.downloaded)} / ${mb(b.total)}` : "…"}</div>
@@ -324,6 +324,9 @@
     } else if (d.stage === "extract") {
       meter(1, "EXTRACT", "UNPACKING");
       log(T("log_extract"));
+    } else if (d.stage === "script") {
+      meter(1, "INSTALL", "SETUP");
+      log(T("log_script"));
     } else if (d.stage === "install") {
       meter(1, "INSTALL", "COPYING");
       if (d.id === "manager") log(overview.platform === "macos" ? T("log_mgr_mac") : T("log_mgr_win"));

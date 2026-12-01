@@ -205,6 +205,18 @@ fn table(key: &str) -> [&'static str; 4] {
             "No se pudo iniciar PowerShell: {0}",
             "PowerShell konnte nicht gestartet werden: {0}",
         ],
+        "script_failed" => [
+            "The installer stopped with an error: {0}",
+            "L'installer si è fermato con un errore: {0}",
+            "El instalador se detuvo con un error: {0}",
+            "Das Installationsprogramm wurde mit einem Fehler beendet: {0}",
+        ],
+        "no_script" => [
+            "The package does not contain its installer ({0}).",
+            "Il pacchetto non contiene il suo installer ({0}).",
+            "El paquete no contiene su instalador ({0}).",
+            "Das Paket enthält sein Installationsprogramm nicht ({0}).",
+        ],
         // --- licenses
         "lic_holder" => [
             "Please enter the license holder's name.",
