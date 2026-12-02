@@ -1,6 +1,6 @@
 [package]
 name = "alpha-plugin-manager"
-version = "1.2.0"
+version = "1.2.1"
 description = "Alpha Plugin Manager - download, update and license Alpha Audio plug-ins"
 authors = ["Alpha Audio"]
 edition = "2021"

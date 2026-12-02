@@ -1,5 +1,9 @@
 **Alpha Plugin Manager**: download, update and activate every Alpha Audio plug-in (macOS Apple Silicon + Intel, Windows x64).
 
+**New in 1.2.1**
+- 🔩 Panel nameplates are now brushed-metal plates screwed under the corner screws.
+- Alpha XLim added to the catalog.
+
 **New in 1.2.0**
 - 🎧 **Apps** alongside plug-ins: **Alpha DJ Bud** (macOS) can now be installed and updated from the manager. Apps that ship their own installer are run for you, no password needed.
 - Accepts release tags written like `v.2.0.1`.
