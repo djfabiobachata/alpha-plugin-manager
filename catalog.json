@@ -195,6 +195,44 @@
           "description": "Dynamischer 24-Band-Equalizer für Produktion, Mixing, Mastering und Video-Postproduktion. 9 Filterformen mit Flankensteilheiten bis 96 dB/Okt.; Modi Zero Latency, Natural Phase und Linear Phase; jedes Band kann dynamisch oder spektral arbeiten, mit externem Sidechain pro Band und Stereo/Links/Rechts/Mid/Side-Platzierung. Hochauflösender Analyzer mit Spectrum Grab, Overlay anderer Instanzen mit Kollisionszonen, EQ Match, EQ Sketch, Auto-Gain, analoge Sättigung, A/B und 23 Werks-Presets."
         }
       }
+    },
+    {
+      "id": "alpha-xlim",
+      "name": "Alpha XLim",
+      "tagline": "Look-ahead brickwall peak maximizer",
+      "category": "Mastering",
+      "description": "Look-ahead brickwall peak maximizer for mastering, mixing and video post-production. Lower THRESHOLD to make the track louder and set the OUT CEILING: no peak ever goes over it. Program-adaptive auto release, 8x oversampled true-peak mode (safe for -1 dBTP streaming and broadcast specs), stereo link, TPDF dither with noise shaping, attenuation meter, history display, LUFS loudness metering and 14 factory presets. Constant 1.81 ms latency and about 2 % CPU.",
+      "repo": "djfabiobachata/Alpha-XLim",
+      "image": "https://raw.githubusercontent.com/djfabiobachata/Alpha-XLim/main/docs/screenshot.png",
+      "accent": "#e0242f",
+      "formats": [
+        "VST3",
+        "AU"
+      ],
+      "bundles": [
+        "Alpha XLim"
+      ],
+      "assets": {
+        "macos": "^AlphaXLim-[0-9.]+-macOS\\.zip$",
+        "windows": "^AlphaXLim-[0-9.]+-Windows\\.zip$"
+      },
+      "i18n": {
+        "it": {
+          "category": "Mastering",
+          "tagline": "Maximizer brickwall con look-ahead",
+          "description": "Maximizer brickwall con look-ahead per mastering, mix e post-produzione video. Abbassa la THRESHOLD per alzare il volume e imposta l'OUT CEILING: nessun picco lo supera mai. Release automatico adattivo, modalità true-peak con sovracampionamento 8x (sicura per le specifiche streaming e broadcast a -1 dBTP), stereo link, dither TPDF con noise shaping, meter di attenuazione, grafico storico, misura della loudness in LUFS e 14 preset di fabbrica. Latenza costante di 1,81 ms e circa 2 % di CPU."
+        },
+        "es": {
+          "category": "Masterización",
+          "tagline": "Maximizador brickwall con look-ahead",
+          "description": "Maximizador brickwall con look-ahead para masterización, mezcla y postproducción de vídeo. Baja el THRESHOLD para subir el volumen y ajusta el OUT CEILING: ningún pico lo supera nunca. Release automático adaptativo, modo true-peak con sobremuestreo 8x (seguro para especificaciones de streaming y broadcast a -1 dBTP), stereo link, dither TPDF con noise shaping, medidor de atenuación, gráfico histórico, medición de loudness en LUFS y 14 presets de fábrica. Latencia constante de 1,81 ms y alrededor del 2 % de CPU."
+        },
+        "de": {
+          "category": "Mastering",
+          "tagline": "Brickwall-Peak-Maximizer mit Look-ahead",
+          "description": "Brickwall-Peak-Maximizer mit Look-ahead für Mastering, Mixing und Video-Postproduktion. THRESHOLD absenken macht den Track lauter, OUT CEILING legt die Obergrenze fest: Kein Peak geht jemals darüber. Programmadaptives Auto-Release, True-Peak-Modus mit 8-fachem Oversampling (sicher für Streaming- und Broadcast-Vorgaben von -1 dBTP), Stereo-Link, TPDF-Dither mit Noise Shaping, Gain-Reduction-Anzeige, Verlaufsgrafik, LUFS-Lautheitsmessung und 14 Werks-Presets. Konstante Latenz von 1,81 ms und rund 2 % CPU."
+        }
+      }
     }
   ],
   "apps": [
