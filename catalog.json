@@ -233,6 +233,44 @@
           "description": "Brickwall-Peak-Maximizer mit Look-ahead für Mastering, Mixing und Video-Postproduktion. THRESHOLD absenken macht den Track lauter, OUT CEILING legt die Obergrenze fest: Kein Peak geht jemals darüber. Programmadaptives Auto-Release, True-Peak-Modus mit 8-fachem Oversampling (sicher für Streaming- und Broadcast-Vorgaben von -1 dBTP), Stereo-Link, TPDF-Dither mit Noise Shaping, Gain-Reduction-Anzeige, Verlaufsgrafik, LUFS-Lautheitsmessung und 14 Werks-Presets. Konstante Latenz von 1,81 ms und rund 2 % CPU."
         }
       }
+    },
+    {
+      "id": "alpha-xclip",
+      "name": "Alpha XClip",
+      "tagline": "Mastering clipper / multiband saturator",
+      "category": "Mastering",
+      "description": "Mastering clipper and multiband saturator that makes tracks, buses and masters louder while keeping transients punchy. Eight clipping characters, from transparent to dirty (Smooth, Crisp, Tube, Tape, Germanium, Silicon, Broken, Amp), phase-coherent 4-band split or Mid/Side processing, oversampling up to 32x with separate render setting, Delta to hear what is clipped, ceiling, mix for parallel clipping, clip scope, gain-reduction meter, EBU R128 loudness and A/B.",
+      "repo": "djfabiobachata/Alpha-XClip",
+      "image": "https://raw.githubusercontent.com/djfabiobachata/Alpha-XClip/main/docs/screenshot.png",
+      "accent": "#e0242f",
+      "formats": [
+        "VST3",
+        "AU"
+      ],
+      "bundles": [
+        "Alpha XClip"
+      ],
+      "assets": {
+        "macos": "^Alpha-XClip-v[0-9.]+-macOS\\.zip$",
+        "windows": "^Alpha-XClip-v[0-9.]+-Windows\\.zip$"
+      },
+      "i18n": {
+        "it": {
+          "category": "Mastering",
+          "tagline": "Clipper da mastering / saturatore multibanda",
+          "description": "Clipper da mastering e saturatore multibanda che alza il volume di tracce, bus e master mantenendo i transienti incisivi. Otto caratteri di clipping, dal trasparente allo sporco (Smooth, Crisp, Tube, Tape, Germanium, Silicon, Broken, Amp), divisione in 4 bande a fase coerente o lavorazione Mid/Side, sovracampionamento fino a 32x con impostazione separata per l'export, Delta per ascoltare ciò che viene tagliato, ceiling, mix per il clipping parallelo, clip scope, meter di riduzione del guadagno, loudness EBU R128 e A/B."
+        },
+        "es": {
+          "category": "Masterización",
+          "tagline": "Clipper de masterización / saturador multibanda",
+          "description": "Clipper de masterización y saturador multibanda que sube el volumen de pistas, buses y másters manteniendo los transitorios con pegada. Ocho caracteres de clipping, de transparente a sucio (Smooth, Crisp, Tube, Tape, Germanium, Silicon, Broken, Amp), división en 4 bandas con fase coherente o procesado Mid/Side, sobremuestreo de hasta 32x con ajuste separado para la exportación, Delta para escuchar lo que se recorta, ceiling, mix para clipping en paralelo, clip scope, medidor de reducción de ganancia, loudness EBU R128 y A/B."
+        },
+        "de": {
+          "category": "Mastering",
+          "tagline": "Mastering-Clipper / Multiband-Sättiger",
+          "description": "Mastering-Clipper und Multiband-Sättiger, der Tracks, Busse und Master lauter macht und die Transienten knackig hält. Acht Clipping-Charaktere von transparent bis dreckig (Smooth, Crisp, Tube, Tape, Germanium, Silicon, Broken, Amp), phasenkohärente 4-Band-Aufteilung oder Mid/Side-Bearbeitung, Oversampling bis 32x mit eigener Einstellung fürs Rendern, Delta zum Abhören des Abgeschnittenen, Ceiling, Mix für paralleles Clipping, Clip-Scope, Gain-Reduction-Anzeige, EBU-R128-Lautheit und A/B."
+        }
+      }
     }
   ],
   "apps": [
