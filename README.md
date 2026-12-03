@@ -11,6 +11,7 @@ L'app desktop (macOS + Windows) per **scaricare, aggiornare e attivare** tutti i
 | Alpha EQxtreme | [djfabiobachata/Alpha-EQxtreme](https://github.com/djfabiobachata/Alpha-EQxtreme) |
 | Alpha XLim | [djfabiobachata/Alpha-XLim](https://github.com/djfabiobachata/Alpha-XLim) |
 | Alpha XClip | [djfabiobachata/Alpha-XClip](https://github.com/djfabiobachata/Alpha-XClip) |
+| Alpha Caribe | [djfabiobachata/Alpha-Caribe](https://github.com/djfabiobachata/Alpha-Caribe) |
 | Alpha DJ Bud (app, solo Mac) | [djfabiobachata/Alpha-DJ-Bud](https://github.com/djfabiobachata/Alpha-DJ-Bud) |
 
 Scarica l'app dalla pagina [Releases](../../releases/latest).

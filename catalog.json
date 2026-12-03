@@ -271,6 +271,44 @@
           "description": "Mastering-Clipper und Multiband-Sättiger, der Tracks, Busse und Master lauter macht und die Transienten knackig hält. Acht Clipping-Charaktere von transparent bis dreckig (Smooth, Crisp, Tube, Tape, Germanium, Silicon, Broken, Amp), phasenkohärente 4-Band-Aufteilung oder Mid/Side-Bearbeitung, Oversampling bis 32x mit eigener Einstellung fürs Rendern, Delta zum Abhören des Abgeschnittenen, Ceiling, Mix für paralleles Clipping, Clip-Scope, Gain-Reduction-Anzeige, EBU-R128-Lautheit und A/B."
         }
       }
+    },
+    {
+      "id": "alpha-caribe",
+      "name": "Alpha Caribe",
+      "tagline": "Latin channel strip: Salsa, Bachata, Merengue",
+      "category": "Channel strip",
+      "description": "Channel strip for Salsa, Bachata and Merengue. Pick the genre and the instrument on your track: Alpha Caribe loads a recommended Compressor → EQ → Saturation chain, and its Mix Advisor shows where that instrument belongs in your mix (fader level relative to the lead vocal, pan and stereo width, plus a short tip). Compressor with parallel mix and VU meter, 6-band EQ with live curve, Tape/Tube/Clip saturation at 2x oversampling, latency-compensated click-free bypass. Mono and stereo.",
+      "repo": "djfabiobachata/Alpha-Caribe",
+      "image": "https://raw.githubusercontent.com/djfabiobachata/Alpha-Caribe/main/docs/screenshot.png",
+      "accent": "#e0242f",
+      "formats": [
+        "VST3",
+        "AU"
+      ],
+      "bundles": [
+        "Alpha Caribe"
+      ],
+      "assets": {
+        "macos": "^Alpha-Caribe-v[0-9.]+-macOS\\.zip$",
+        "windows": "^Alpha-Caribe-v[0-9.]+-Windows\\.zip$"
+      },
+      "i18n": {
+        "it": {
+          "category": "Channel strip",
+          "tagline": "Channel strip latino: Salsa, Bachata, Merengue",
+          "description": "Channel strip per Salsa, Bachata e Merengue. Scegli il genere e lo strumento della traccia: Alpha Caribe carica una catena consigliata Compressore → EQ → Saturazione, e il suo Mix Advisor mostra dove va quello strumento nel mix (livello del fader rispetto alla voce principale, pan e ampiezza stereo, più un breve consiglio). Compressore con mix parallelo e VU meter, EQ a 6 bande con curva in tempo reale, saturazione Tape/Tube/Clip con sovracampionamento 2x, bypass senza click e con latenza compensata. Mono e stereo."
+        },
+        "es": {
+          "category": "Channel strip",
+          "tagline": "Channel strip latino: Salsa, Bachata, Merengue",
+          "description": "Channel strip para Salsa, Bachata y Merengue. Elige el género y el instrumento de la pista: Alpha Caribe carga una cadena recomendada Compresor → EQ → Saturación, y su Mix Advisor muestra dónde va ese instrumento en la mezcla (nivel del fader respecto a la voz principal, paneo y anchura estéreo, más un breve consejo). Compresor con mezcla en paralelo y vúmetro, EQ de 6 bandas con curva en tiempo real, saturación Tape/Tube/Clip con sobremuestreo 2x, bypass sin clics y con latencia compensada. Mono y estéreo."
+        },
+        "de": {
+          "category": "Channel Strip",
+          "tagline": "Latin-Channel-Strip: Salsa, Bachata, Merengue",
+          "description": "Channel Strip für Salsa, Bachata und Merengue. Genre und Instrument der Spur wählen: Alpha Caribe lädt eine empfohlene Kette aus Kompressor → EQ → Sättigung, und sein Mix Advisor zeigt, wo das Instrument im Mix hingehört (Fader-Pegel relativ zum Lead-Gesang, Panorama und Stereobreite, dazu ein kurzer Tipp). Kompressor mit Parallel-Mix und VU-Meter, 6-Band-EQ mit Live-Kurve, Tape/Tube/Clip-Sättigung mit 2-fachem Oversampling, klickfreier Bypass mit Latenzausgleich. Mono und Stereo."
+        }
+      }
     }
   ],
   "apps": [
