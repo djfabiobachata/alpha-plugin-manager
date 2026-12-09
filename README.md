@@ -14,6 +14,7 @@ L'app desktop (macOS + Windows) per **scaricare, aggiornare e attivare** tutti i
 | Alpha Caribe | [djfabiobachata/Alpha-Caribe](https://github.com/djfabiobachata/Alpha-Caribe) |
 | Alpha Synthox | [djfabiobachata/Alpha-Synthox](https://github.com/djfabiobachata/Alpha-Synthox) |
 | Alpha Bass8 | [djfabiobachata/Alpha-Bass8](https://github.com/djfabiobachata/Alpha-Bass8) |
+| Alpha PerX | [djfabiobachata/Alpha-PerX](https://github.com/djfabiobachata/Alpha-PerX) |
 | Alpha DJ Bud (app, solo Mac) | [djfabiobachata/Alpha-DJ-Bud](https://github.com/djfabiobachata/Alpha-DJ-Bud) |
 
 Scarica l'app dalla pagina [Releases](../../releases/latest).

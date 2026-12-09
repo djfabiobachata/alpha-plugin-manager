@@ -388,6 +388,45 @@
           "description": "Bassline-Generator und Bass-Synthesizer. Genre, Tonart und Akkordfolge wählen (oder die eigenen Akkorde einspielen), GENERATE drücken, die Linie mit wenigen Reglern formen, im eingebauten Piano Roll bearbeiten und als MIDI in die DAW ziehen. Die eingebaute Bass-Engine spielt sie sofort ab, sodass du sie im Kontext hörst. 29 Genres, darunter vier Bachata-Bass-Stile (Tradicional, Moderna / Urbana, Sensual, Derecho / Mambo), Salsa-Tumbao, Reggaeton, House, Trap, Funk und mehr."
         }
       }
+    },
+    {
+      "id": "alpha-perx",
+      "name": "Alpha PerX",
+      "tagline": "Bachata percussion generator",
+      "category": "Instrument",
+      "description": "Latin percussion generator for bachata. Alpha PerX writes and plays güira, bongo and campana parts in the three bachata sections (Derecho, Majao and Mambo), with patterns up to 32 bars and adjustable fills. Every sound is synthesized inside the plugin, so there are no sample libraries to install. Press GENERATE until you like the groove or edit the steps, then drag the pattern into your DAW as MIDI (all lanes or one instrument), or let it play in sync with your song.",
+      "repo": "djfabiobachata/Alpha-PerX",
+      "image": "https://raw.githubusercontent.com/djfabiobachata/Alpha-PerX/main/docs/screenshot.png",
+      "accent": "#e0242f",
+      "formats": [
+        "VST3",
+        "AU",
+        "APP"
+      ],
+      "bundles": [
+        "Alpha PerX"
+      ],
+      "assets": {
+        "macos": "^Alpha-PerX-v[0-9.]+-macOS\\.zip$",
+        "windows": "^Alpha-PerX-v[0-9.]+-Windows\\.zip$"
+      },
+      "i18n": {
+        "it": {
+          "category": "Strumento",
+          "tagline": "Generatore di percussioni per bachata",
+          "description": "Generatore di percussioni latine per la bachata. Alpha PerX scrive e suona le parti di güira, bongo e campana nelle tre sezioni della bachata (Derecho, Majao e Mambo), con pattern fino a 32 battute e fill regolabili. Tutti i suoni sono sintetizzati dentro il plugin, quindi non ci sono librerie di campioni da installare. Premi GENERATE finché il groove ti piace o modifica gli step, poi trascina il pattern nella DAW come MIDI (tutte le corsie o un solo strumento), oppure lascialo suonare a tempo con il brano."
+        },
+        "es": {
+          "category": "Instrumento",
+          "tagline": "Generador de percusión para bachata",
+          "description": "Generador de percusión latina para bachata. Alpha PerX escribe y toca las partes de güira, bongó y campana en las tres secciones de la bachata (Derecho, Majao y Mambo), con patrones de hasta 32 compases y redobles ajustables. Todos los sonidos se sintetizan dentro del plugin, así que no hay librerías de samples que instalar. Pulsa GENERATE hasta que te guste el groove o edita los pasos, y arrastra el patrón a tu DAW como MIDI (todas las pistas o un solo instrumento), o deja que suene sincronizado con tu tema."
+        },
+        "de": {
+          "category": "Instrument",
+          "tagline": "Bachata-Percussion-Generator",
+          "description": "Latin-Percussion-Generator für Bachata. Alpha PerX schreibt und spielt Güira-, Bongo- und Campana-Parts in den drei Bachata-Abschnitten (Derecho, Majao und Mambo), mit Patterns bis 32 Takte und einstellbaren Fills. Alle Klänge werden im Plug-in synthetisiert, es müssen also keine Sample-Libraries installiert werden. GENERATE drücken, bis der Groove passt, oder die Steps bearbeiten, dann das Pattern als MIDI in die DAW ziehen (alle Spuren oder ein Instrument) oder synchron zum Song spielen lassen."
+        }
+      }
     }
   ],
   "apps": [

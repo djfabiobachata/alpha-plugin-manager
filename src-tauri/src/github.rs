@@ -244,7 +244,7 @@ mod tests {
     #[test]
     fn embedded_catalog_parses_and_patterns_match() {
         let c = embedded_catalog();
-        assert!(c.plugins.len() >= 11);
+        assert!(c.plugins.len() >= 12);
         let bud = c.plugins.iter().find(|p| p.id == "alpha-dj-bud").unwrap();
         assert!(bud.is_script() && bud.script.contains_key("macos") && !bud.assets.contains_key("windows"));
         let names = [
@@ -266,6 +266,8 @@ mod tests {
             ("alpha-synthox", "windows", "Alpha-Synthox-1.0.0-Windows.zip", "Alpha-Synthox-1.0.0-Windows-Setup.exe"),
             ("alpha-bass8", "macos", "Alpha-Bass8-v1.0.0-macOS.zip", "Alpha-Bass8-v1.0.0-macOS.pkg"),
             ("alpha-bass8", "windows", "Alpha-Bass8-v1.0.0-Windows.zip", "Alpha-Bass8-v1.0.0-Windows-Setup.exe"),
+            ("alpha-perx", "macos", "Alpha-PerX-v1.0.0-macOS.zip", "Alpha-PerX-v1.0.0-macOS.pkg"),
+            ("alpha-perx", "windows", "Alpha-PerX-v1.0.0-Windows.zip", "Alpha-PerX-v1.0.0-Windows-Setup.exe"),
             ("alpha-dj-bud", "macos", "Alpha-DJ-Bud-v2.0.1.zip", "Alpha-DJ-Bud-v2.0.1.tar.gz"),
             ("alpha-eqxtreme", "windows", "Alpha-EQxtreme-1.0.0-Windows.zip", "Alpha-EQxtreme-1.0.0-Windows-Setup.exe"),
         ];
