@@ -244,7 +244,7 @@ mod tests {
     #[test]
     fn embedded_catalog_parses_and_patterns_match() {
         let c = embedded_catalog();
-        assert!(c.plugins.len() >= 9);
+        assert!(c.plugins.len() >= 11);
         let bud = c.plugins.iter().find(|p| p.id == "alpha-dj-bud").unwrap();
         assert!(bud.is_script() && bud.script.contains_key("macos") && !bud.assets.contains_key("windows"));
         let names = [
@@ -262,6 +262,10 @@ mod tests {
             ("alpha-xclip", "windows", "Alpha-XClip-v1.0.0-Windows.zip", "Alpha-XClip-v1.0.0-Windows-Setup.exe"),
             ("alpha-caribe", "macos", "Alpha-Caribe-v1.0.0-macOS.zip", "Alpha-Caribe-v1.0.0-macOS.pkg"),
             ("alpha-caribe", "windows", "Alpha-Caribe-v1.0.0-Windows.zip", "Alpha-Caribe-v1.0.0-Windows-Setup.exe"),
+            ("alpha-synthox", "macos", "Alpha-Synthox-1.0.0-macOS.zip", "Alpha-Synthox-1.0.0-macOS.pkg"),
+            ("alpha-synthox", "windows", "Alpha-Synthox-1.0.0-Windows.zip", "Alpha-Synthox-1.0.0-Windows-Setup.exe"),
+            ("alpha-bass8", "macos", "Alpha-Bass8-v1.0.0-macOS.zip", "Alpha-Bass8-v1.0.0-macOS.pkg"),
+            ("alpha-bass8", "windows", "Alpha-Bass8-v1.0.0-Windows.zip", "Alpha-Bass8-v1.0.0-Windows-Setup.exe"),
             ("alpha-dj-bud", "macos", "Alpha-DJ-Bud-v2.0.1.zip", "Alpha-DJ-Bud-v2.0.1.tar.gz"),
             ("alpha-eqxtreme", "windows", "Alpha-EQxtreme-1.0.0-Windows.zip", "Alpha-EQxtreme-1.0.0-Windows-Setup.exe"),
         ];

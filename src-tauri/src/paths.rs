@@ -37,6 +37,10 @@ pub fn au_dir() -> PathBuf {
     PathBuf::from("/Library/Audio/Plug-Ins/Components")
 }
 #[cfg(target_os = "macos")]
+pub fn clap_dir() -> PathBuf {
+    PathBuf::from("/Library/Audio/Plug-Ins/CLAP")
+}
+#[cfg(target_os = "macos")]
 pub fn apps_root() -> PathBuf {
     PathBuf::from("/Applications/Alpha Audio")
 }
@@ -46,6 +50,12 @@ pub fn vst3_dir() -> PathBuf {
     let common = std::env::var("CommonProgramFiles")
         .unwrap_or_else(|_| "C:\\Program Files\\Common Files".to_string());
     PathBuf::from(common).join("VST3")
+}
+#[cfg(target_os = "windows")]
+pub fn clap_dir() -> PathBuf {
+    let common = std::env::var("CommonProgramFiles")
+        .unwrap_or_else(|_| "C:\\Program Files\\Common Files".to_string());
+    PathBuf::from(common).join("CLAP")
 }
 #[cfg(target_os = "windows")]
 pub fn au_dir() -> PathBuf {
@@ -60,6 +70,10 @@ pub fn apps_root() -> PathBuf {
 #[cfg(not(any(target_os = "macos", target_os = "windows")))]
 pub fn vst3_dir() -> PathBuf {
     dirs::home_dir().unwrap_or_default().join(".vst3")
+}
+#[cfg(not(any(target_os = "macos", target_os = "windows")))]
+pub fn clap_dir() -> PathBuf {
+    dirs::home_dir().unwrap_or_default().join(".clap")
 }
 #[cfg(not(any(target_os = "macos", target_os = "windows")))]
 pub fn au_dir() -> PathBuf {
@@ -78,17 +92,19 @@ pub fn user_plugin_dirs() -> Vec<PathBuf> {
     if let Some(home) = dirs::home_dir() {
         v.push(home.join("Library/Audio/Plug-Ins/VST3"));
         v.push(home.join("Library/Audio/Plug-Ins/Components"));
+        v.push(home.join("Library/Audio/Plug-Ins/CLAP"));
     }
     #[cfg(target_os = "windows")]
     if let Some(local) = dirs::data_local_dir() {
         v.push(local.join("Programs").join("Common").join("VST3"));
+        v.push(local.join("Programs").join("Common").join("CLAP"));
     }
     v
 }
 
 /// Every root the manager is allowed to delete things from.
 pub fn managed_roots() -> Vec<PathBuf> {
-    let mut v = vec![vst3_dir(), apps_root()];
+    let mut v = vec![vst3_dir(), clap_dir(), apps_root()];
     if !au_dir().as_os_str().is_empty() {
         v.push(au_dir());
     }

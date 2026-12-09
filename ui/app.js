@@ -450,8 +450,8 @@
       <h3>${T("where_title")}</h3>
       <ul class="lcd files">
         ${mac
-          ? "<li>VST3 → /Library/Audio/Plug-Ins/VST3</li><li>AU → /Library/Audio/Plug-Ins/Components</li><li>APP → /Applications/Alpha Audio</li>"
-          : "<li>VST3 → C:\\Program Files\\Common Files\\VST3</li><li>APP → C:\\Program Files\\Alpha Audio</li>"}
+          ? "<li>VST3 → /Library/Audio/Plug-Ins/VST3</li><li>CLAP → /Library/Audio/Plug-Ins/CLAP</li><li>AU → /Library/Audio/Plug-Ins/Components</li><li>APP → /Applications/Alpha Audio</li>"
+          : "<li>VST3 → C:\\Program Files\\Common Files\\VST3</li><li>CLAP → C:\\Program Files\\Common Files\\CLAP</li><li>APP → C:\\Program Files\\Alpha Audio</li>"}
         <li>${T("licenses")} → ${esc(overview.licensesDir)}</li>
       </ul>
       <p class="hint">${mac ? T("where_hint_mac") : T("where_hint_win")}</p>

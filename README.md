@@ -12,6 +12,8 @@ L'app desktop (macOS + Windows) per **scaricare, aggiornare e attivare** tutti i
 | Alpha XLim | [djfabiobachata/Alpha-XLim](https://github.com/djfabiobachata/Alpha-XLim) |
 | Alpha XClip | [djfabiobachata/Alpha-XClip](https://github.com/djfabiobachata/Alpha-XClip) |
 | Alpha Caribe | [djfabiobachata/Alpha-Caribe](https://github.com/djfabiobachata/Alpha-Caribe) |
+| Alpha Synthox | [djfabiobachata/Alpha-Synthox](https://github.com/djfabiobachata/Alpha-Synthox) |
+| Alpha Bass8 | [djfabiobachata/Alpha-Bass8](https://github.com/djfabiobachata/Alpha-Bass8) |
 | Alpha DJ Bud (app, solo Mac) | [djfabiobachata/Alpha-DJ-Bud](https://github.com/djfabiobachata/Alpha-DJ-Bud) |
 
 Scarica l'app dalla pagina [Releases](../../releases/latest).
@@ -33,9 +35,9 @@ catalog.json (questo repo)          GitHub Releases di ogni plug-in
   Se internet non c'è usa la copia inclusa nell'app.
 - **Versioni**: per ogni plug-in l'app legge l'ultima *Release* del suo repository e sceglie lo zip
   giusto per il sistema con le espressioni in `assets.macos` / `assets.windows`.
-- **Installazione**: cerca nello zip i file `.vst3`, `.component` (AU) e le app standalone e li copia in
-  - macOS: `/Library/Audio/Plug-Ins/VST3`, `/Library/Audio/Plug-Ins/Components`, `/Applications/Alpha Audio`
-  - Windows: `C:\Program Files\Common Files\VST3`, `C:\Program Files\Alpha Audio\<plug-in>`
+- **Installazione**: cerca nello zip i file `.vst3`, `.clap`, `.component` (AU) e le app standalone e li copia in
+  - macOS: `/Library/Audio/Plug-Ins/VST3`, `/Library/Audio/Plug-Ins/CLAP`, `/Library/Audio/Plug-Ins/Components`, `/Applications/Alpha Audio`
+  - Windows: `C:\Program Files\Common Files\VST3`, `C:\Program Files\Common Files\CLAP`, `C:\Program Files\Alpha Audio\<plug-in>`
 
   Sono le cartelle di sistema, viste da tutte le DAW (anche FL Studio e DaVinci Resolve): per questo
   viene chiesta la password del Mac / l'autorizzazione di Windows. Le vecchie copie nelle cartelle

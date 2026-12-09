@@ -309,6 +309,85 @@
           "description": "Channel Strip für Salsa, Bachata und Merengue. Genre und Instrument der Spur wählen: Alpha Caribe lädt eine empfohlene Kette aus Kompressor → EQ → Sättigung, und sein Mix Advisor zeigt, wo das Instrument im Mix hingehört (Fader-Pegel relativ zum Lead-Gesang, Panorama und Stereobreite, dazu ein kurzer Tipp). Kompressor mit Parallel-Mix und VU-Meter, 6-Band-EQ mit Live-Kurve, Tape/Tube/Clip-Sättigung mit 2-fachem Oversampling, klickfreier Bypass mit Latenzausgleich. Mono und Stereo."
         }
       }
+    },
+    {
+      "id": "alpha-synthox",
+      "name": "Alpha Synthox",
+      "tagline": "Genre-driven generative synthesizer",
+      "category": "Instrument",
+      "description": "Genre-driven generative synthesizer built for bass lines first. Pick a genre and a sound type, press GENERATE and get a ready-to-play patch: 34 genres × 10 sound types (340 generators), with dedicated Bachata and Salsa engines (fingered electric bass, requinto-style guitar, baby-bass tumbao, tres, montuno piano, brass section). Every sound gets 4 smart macros mapped to the parameters that matter, an XY performance pad, and a full synth engine underneath when you want to dig deeper.",
+      "repo": "djfabiobachata/Alpha-Synthox",
+      "image": "https://raw.githubusercontent.com/djfabiobachata/Alpha-Synthox/main/docs/screenshot.png",
+      "accent": "#e0242f",
+      "formats": [
+        "VST3",
+        "AU",
+        "APP"
+      ],
+      "bundles": [
+        "Alpha Synthox"
+      ],
+      "assets": {
+        "macos": "^Alpha-Synthox-[0-9.]+-macOS\\.zip$",
+        "windows": "^Alpha-Synthox-[0-9.]+-Windows\\.zip$"
+      },
+      "i18n": {
+        "it": {
+          "category": "Strumento",
+          "tagline": "Sintetizzatore generativo per genere musicale",
+          "description": "Sintetizzatore generativo per genere musicale, pensato prima di tutto per le linee di basso. Scegli il genere e il tipo di suono, premi GENERATE e ottieni una patch pronta da suonare: 34 generi × 10 tipi di suono (340 generatori), con motori dedicati a Bachata e Salsa (basso elettrico suonato con le dita, chitarra stile requinto, tumbao di baby-bass, tres, piano montuno, sezione fiati). Ogni suono ha 4 macro intelligenti collegate ai parametri che contano, un pad XY per suonare dal vivo e un motore di sintesi completo sotto, quando vuoi andare più a fondo."
+        },
+        "es": {
+          "category": "Instrumento",
+          "tagline": "Sintetizador generativo por género",
+          "description": "Sintetizador generativo por género, pensado ante todo para líneas de bajo. Elige el género y el tipo de sonido, pulsa GENERATE y obtén un patch listo para tocar: 34 géneros × 10 tipos de sonido (340 generadores), con motores dedicados a Bachata y Salsa (bajo eléctrico con dedos, guitarra estilo requinto, tumbao de baby-bass, tres, piano montuno, sección de metales). Cada sonido tiene 4 macros inteligentes asignadas a los parámetros que importan, un pad XY para tocar en vivo y un motor de síntesis completo debajo cuando quieras profundizar."
+        },
+        "de": {
+          "category": "Instrument",
+          "tagline": "Genrebasierter generativer Synthesizer",
+          "description": "Genrebasierter generativer Synthesizer, in erster Linie für Basslines gebaut. Genre und Klangtyp wählen, GENERATE drücken und einen spielfertigen Patch erhalten: 34 Genres × 10 Klangtypen (340 Generatoren), mit eigenen Bachata- und Salsa-Engines (gezupfter E-Bass, Requinto-Gitarre, Baby-Bass-Tumbao, Tres, Montuno-Piano, Bläsersatz). Jeder Klang bekommt 4 intelligente Makros für die entscheidenden Parameter, ein XY-Performance-Pad und darunter eine vollständige Synth-Engine, wenn du tiefer einsteigen willst."
+        }
+      }
+    },
+    {
+      "id": "alpha-bass8",
+      "name": "Alpha Bass8",
+      "tagline": "Bassline generator + bass synthesizer",
+      "category": "Instrument",
+      "description": "Bassline generator and bass synthesizer. Pick a genre, a key and a chord progression (or play your chords into it), press GENERATE, shape the line with a few knobs, edit it in the built-in piano roll and drag it into your DAW as MIDI. The built-in bass engine plays it straight away, so you hear it in context. 29 genres, including four Bachata bass styles (Tradicional, Moderna / Urbana, Sensual, Derecho / Mambo), Salsa tumbao, Reggaeton, House, Trap, Funk and more.",
+      "repo": "djfabiobachata/Alpha-Bass8",
+      "image": "https://raw.githubusercontent.com/djfabiobachata/Alpha-Bass8/main/docs/screenshot.png",
+      "accent": "#e0242f",
+      "formats": [
+        "VST3",
+        "AU",
+        "CLAP",
+        "APP"
+      ],
+      "bundles": [
+        "Alpha Bass8"
+      ],
+      "assets": {
+        "macos": "^Alpha-Bass8-v[0-9.]+-macOS\\.zip$",
+        "windows": "^Alpha-Bass8-v[0-9.]+-Windows\\.zip$"
+      },
+      "i18n": {
+        "it": {
+          "category": "Strumento",
+          "tagline": "Generatore di linee di basso + sintetizzatore",
+          "description": "Generatore di linee di basso e sintetizzatore di basso. Scegli genere, tonalità e giro di accordi (oppure suonaci dentro i tuoi accordi), premi GENERATE, modella la linea con poche manopole, modificala nel piano roll integrato e trascinala nella DAW come MIDI. Il motore di basso integrato la suona subito, così la senti nel contesto. 29 generi, tra cui quattro stili di basso Bachata (Tradicional, Moderna / Urbana, Sensual, Derecho / Mambo), tumbao di Salsa, Reggaeton, House, Trap, Funk e altri."
+        },
+        "es": {
+          "category": "Instrumento",
+          "tagline": "Generador de líneas de bajo + sintetizador",
+          "description": "Generador de líneas de bajo y sintetizador de bajo. Elige género, tonalidad y progresión de acordes (o toca tus acordes en él), pulsa GENERATE, da forma a la línea con unos pocos controles, edítala en el piano roll integrado y arrástrala a tu DAW como MIDI. El motor de bajo integrado la toca al momento, así la oyes en contexto. 29 géneros, entre ellos cuatro estilos de bajo de Bachata (Tradicional, Moderna / Urbana, Sensual, Derecho / Mambo), tumbao de Salsa, Reggaeton, House, Trap, Funk y más."
+        },
+        "de": {
+          "category": "Instrument",
+          "tagline": "Bassline-Generator + Bass-Synthesizer",
+          "description": "Bassline-Generator und Bass-Synthesizer. Genre, Tonart und Akkordfolge wählen (oder die eigenen Akkorde einspielen), GENERATE drücken, die Linie mit wenigen Reglern formen, im eingebauten Piano Roll bearbeiten und als MIDI in die DAW ziehen. Die eingebaute Bass-Engine spielt sie sofort ab, sodass du sie im Kontext hörst. 29 Genres, darunter vier Bachata-Bass-Stile (Tradicional, Moderna / Urbana, Sensual, Derecho / Mambo), Salsa-Tumbao, Reggaeton, House, Trap, Funk und mehr."
+        }
+      }
     }
   ],
   "apps": [

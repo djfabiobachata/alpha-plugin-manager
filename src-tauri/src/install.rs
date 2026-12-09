@@ -112,7 +112,7 @@ pub fn detect_existing(bundles: &[String], detect: &[String]) -> Option<Installe
 }
 
 fn detect_bundles(bundles: &[String]) -> Option<InstalledInfo> {
-    let mut dirs = vec![paths::vst3_dir()];
+    let mut dirs = vec![paths::vst3_dir(), paths::clap_dir()];
     if !paths::au_dir().as_os_str().is_empty() {
         dirs.push(paths::au_dir());
     }
@@ -122,7 +122,7 @@ fn detect_bundles(bundles: &[String]) -> Option<InstalledInfo> {
     let mut version: Option<String> = None;
     for b in bundles {
         for d in &dirs {
-            for ext in ["vst3", "component"] {
+            for ext in ["vst3", "component", "clap"] {
                 let p = d.join(format!("{b}.{ext}"));
                 if p.exists() {
                     if version.is_none() {
@@ -269,6 +269,7 @@ pub fn safe_relative_path(name: &str) -> Option<PathBuf> {
 #[derive(Debug, Clone, PartialEq)]
 pub enum Kind {
     Vst3,
+    Clap,
     Au,
     MacApp,
     WinExe,
@@ -297,6 +298,8 @@ pub fn scan(dir: &Path, out: &mut Vec<Found>) {
         }
         if name.ends_with(".vst3") {
             out.push(Found { kind: Kind::Vst3, path: p });
+        } else if name.ends_with(".clap") {
+            out.push(Found { kind: Kind::Clap, path: p });
         } else if name.ends_with(".component") {
             out.push(Found { kind: Kind::Au, path: p });
         } else if name.ends_with(".app") && p.is_dir() {
@@ -321,6 +324,7 @@ pub fn plan_copies(found: &[Found], plugin_name: &str, install_apps: bool) -> Ve
         };
         match f.kind {
             Kind::Vst3 => plan.push((f.path.clone(), paths::vst3_dir().join(&fname))),
+            Kind::Clap => plan.push((f.path.clone(), paths::clap_dir().join(&fname))),
             Kind::Au => {
                 if cfg!(target_os = "macos") {
                     plan.push((f.path.clone(), paths::au_dir().join(&fname)))
@@ -353,7 +357,10 @@ pub fn plan_copies(found: &[Found], plugin_name: &str, install_apps: bool) -> Ve
             for p in entries {
                 let name = lower_name(&p);
                 let keep = if p.is_dir() {
-                    !name.ends_with(".vst3") && !name.ends_with(".component") && !name.starts_with("__macosx")
+                    !name.ends_with(".vst3")
+                        && !name.ends_with(".clap")
+                        && !name.ends_with(".component")
+                        && !name.starts_with("__macosx")
                 } else {
                     (name.ends_with(".exe") && !name.contains("setup") && !name.contains("unins"))
                         || name.ends_with(".dll")
@@ -575,6 +582,7 @@ mod tests {
             "pkg/Apps/Models",
             "pkg/Mac/Alpha Monster Master.component/Contents",
             "pkg/Mac/Alpha Monster Mix.app/Contents/MacOS",
+            "pkg/Mac/Alpha Monster Master.clap/Contents/MacOS",
         ] {
             fs::create_dir_all(root.join(d)).unwrap();
         }
@@ -588,11 +596,13 @@ mod tests {
         scan(&root, &mut found);
         assert_eq!(found.iter().filter(|f| f.kind == Kind::Vst3).count(), 1);
         assert_eq!(found.iter().filter(|f| f.kind == Kind::Au).count(), 1);
+        assert_eq!(found.iter().filter(|f| f.kind == Kind::Clap).count(), 1);
         assert_eq!(found.iter().filter(|f| f.kind == Kind::MacApp).count(), 1);
         assert_eq!(found.iter().filter(|f| f.kind == Kind::WinExe).count(), 2);
 
         let plan = plan_copies(&found, "Alpha Monster", true);
         assert!(plan.iter().any(|(_, d)| d.ends_with("Alpha Monster Master.vst3")));
+        assert!(plan.iter().any(|(_, d)| d.starts_with(paths::clap_dir()) && d.ends_with("Alpha Monster Master.clap")));
         if cfg!(target_os = "windows") {
             assert!(plan.iter().any(|(_, d)| d.ends_with("Models")));
             assert!(!plan.iter().any(|(_, d)| d.to_string_lossy().contains("Setup")));
